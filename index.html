@@ -26,7 +26,7 @@ a{color:var(--gold2)}
 
 /* ---------- Layout ---------- */
 .sidebar{position:fixed;top:0;left:0;bottom:0;width:264px;background:linear-gradient(180deg,#660000 0%,#770000 55%,#880000 100%);color:#FFFFFF;display:flex;flex-direction:column;z-index:40;overflow-y:auto;padding-bottom:16px;box-shadow:6px 0 0 rgba(0,0,0,.35),12px 0 30px rgba(0,0,0,.45)}
-.side-logo{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid rgba(251,246,235,.18)}
+.side-logo{position:sticky;top:0;z-index:2;background:#660000;display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid rgba(251,246,235,.18)}
 .side-logo img{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px;flex:none}
 .side-logo .t1{font-weight:800;font-size:16px;line-height:1.15;color:#fff}
 .side-logo .t2{font-size:12px;color:var(--gold3)}
@@ -43,7 +43,6 @@ a{color:var(--gold2)}
 .main{margin-left:264px;min-height:100vh}
 .topbar{display:none}
 .hero{background:linear-gradient(90deg,#002E01 0%,#770000 55%,#880202 100%);color:#fff;padding:26px 28px 22px;position:relative;overflow:hidden;border-bottom:4px solid #EE3311}
-.hero::after{content:"🎄 🎁 ✨ 🎅 ⭐";position:absolute;right:18px;top:12px;font-size:26px;letter-spacing:10px;opacity:.55}
 .hero h1{font-size:30px;font-weight:800;text-shadow:0 2px 0 #002E01,0 4px 0 #003800,0 8px 16px rgba(0,0,0,.65)}
 .hero h1 .gold{color:var(--gold3);text-shadow:0 2px 0 #FFAA00,0 4px 0 #880202,0 8px 16px rgba(0,0,0,.65)}
 .hero p{color:#F2DEB5;font-size:15px;margin-top:6px;max-width:640px}
@@ -57,7 +56,7 @@ a{color:var(--gold2)}
 .card h3{font-size:16px;color:#FFFFFF;margin:12px 0 6px}
 .card .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
 .gold-bar{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold3),var(--gold2));margin:0 0 14px;box-shadow:0 3px 0 rgba(0,0,0,.4),0 5px 10px rgba(0,0,0,.4)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;min-height:44px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.3),0 5px 0 #770000,0 8px 16px rgba(0,0,0,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;min-height:44px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.3),0 5px 0 #770000,0 8px 16px rgba(0,0,0,.45)}
 .btn:hover{filter:brightness(1.07)}
 .btn.green{background:linear-gradient(135deg,var(--pine),var(--pine2));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.3),0 5px 0 #003800,0 8px 16px rgba(0,0,0,.45)}
 .btn.gold{background:linear-gradient(135deg,#FFAA00,#F3D079);color:#0A0000;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.2),0 5px 0 #880202,0 8px 16px rgba(0,0,0,.45)}
@@ -93,7 +92,7 @@ table.scores{width:100%;border-collapse:collapse;font-size:15px}
 table.scores th,table.scores td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 table.scores th{color:var(--gold2);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 table.scores td.num{text-align:right;font-weight:800}
-.feud-answer{display:flex;justify-content:space-between;align-items:center;background:var(--green-soft);border:1.5px solid #016600;border-radius:12px;padding:14px 16px;margin-bottom:8px;font-size:17px;cursor:pointer;min-height:52px;width:100%;text-align:left;color:#FFFFFF;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.3),0 5px 0 #003800,0 8px 14px rgba(0,0,0,.45)}
+.feud-answer{display:flex;justify-content:space-between;align-items:center;background:var(--green-soft);border:1.5px solid #016600;border-radius:12px;padding:14px 16px;margin-bottom:8px;font-size:16px;cursor:pointer;min-height:52px;width:100%;text-align:left;color:#FFFFFF;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.3),0 5px 0 #003800,0 8px 14px rgba(0,0,0,.45)}
 .feud-answer.revealed{background:linear-gradient(90deg,#FFAA00,#F3D079);border-color:var(--gold2);color:#0A0000;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.2),0 5px 0 #880202,0 8px 14px rgba(0,0,0,.45)}
 .feud-answer.revealed .pts{color:#0A0000}
 .feud-answer .pts{font-weight:800;color:var(--gold);font-size:20px}
@@ -117,6 +116,7 @@ table.scores td.num{text-align:right;font-weight:800}
 .buzzer-btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A0000;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -6px 0 rgba(0,0,0,.2),0 8px 0 #880202,0 14px 24px rgba(0,0,0,.5)}
 .buzzer-btn:disabled{opacity:.45}
 .buzzer-btn.winner{outline:5px solid var(--gold3);transform:scale(1.03)}
+#buzzerWrap{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .big-q{font-size:22px;font-weight:800;color:#FFFFFF;margin:10px 0}
 .timer-ring{font-size:34px;font-weight:800;color:var(--red2);text-shadow:0 2px 0 #770000,0 4px 10px rgba(0,0,0,.6)}
 .progress{height:12px;background:#003800;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
@@ -274,7 +274,7 @@ body{padding-top:var(--demoH);}
 
 <main class="main">
   <div class="hero">
-    <h1>🎄 <span style="color:#FF1111">Christmas</span> Party Games <span class="gold">App</span></h1>
+    <h1>🎄 <span style="color:#EE1111">Christmas</span> Party Games <span class="gold">App</span></h1>
     <p>12 festive party games in one file — Feud, Trivia, Jeopardy, Bingo, Name That Song, Charades, Scavenger Hunt and more. Put it on the TV, split into teams, and play. No PowerPoint, no internet, no account.</p>
     <div class="cta-row no-print">
       <button class="btn gold" id="tvBtn" type="button">📺 TV Mode — big display</button>
@@ -291,7 +291,6 @@ body{padding-top:var(--demoH);}
       <div class="gold-bar"></div>
       <h2>🎅 Welcome to the party!</h2>
       <p class="sub">Set up your teams, then pick any game from the menu. Scores carry across all 12 games — the team with the most points at the end wins Christmas. 🏆</p>
-      <div class="deco-row" aria-hidden="true"><span class="orb green"></span><span class="gift"></span><span class="star">★</span><span class="orb"></span><span class="flake">❄</span><span class="orb gold"></span><span class="star">★</span><span class="gift green"></span></div>
       <div class="grid3" id="homeStats"></div>
     </div>
     <div class="card">
@@ -1196,7 +1195,7 @@ $("#printBtn").addEventListener("click",function(){
 /* ================= FEUD ================= */
 function renderFeud(){
   var sel=$("#feudRound");
-  sel.innerHTML=FEUD.map(function(r,i){ return '<option value="'+i+'">Round '+(i+1)+': '+esc(r.q)+'</option>'; }).join("");
+  sel.innerHTML=FEUD.map(function(r,i){ return '<option value="'+i+'">Round '+(i+1)+'</option>'; }).join("");
   sel.value=state.feud.round;
   var r=FEUD[state.feud.round];
   $("#feudQ").textContent="❓ "+r.q;
