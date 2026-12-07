@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Party Games App — DesklyTools — FREE DEMO</title>
+<style>
+:root{
+  --pine:#1F5C3D; --pine2:#2E7D52; --pine-deep:#123B27;
+  --red:#B02A30; --red2:#D43D41; --red-deep:#7E1B20;
+  --gold:#A97E1F; --gold2:#D9A441; --gold3:#F2C94C; --gold-pale:#F7EEDC;
+  --cream:#FBF6EB; --card:#FFFDF7; --ink:#23272B; --muted:#6B7280;
+  --line:#EADFC6; --snow:#FFFFFF; --green-soft:#EAF3EC; --red-soft:#FDECEA;
+  --shadow:0 6px 24px rgba(31,92,61,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:16px}
+h1,h2,h3{line-height:1.2}
+a{color:var(--pine)}
+
+/* ---------- Layout ---------- */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:264px;background:linear-gradient(180deg,var(--pine-deep) 0%,var(--pine) 55%,#17503A 100%);color:#FBF6EB;display:flex;flex-direction:column;z-index:40;overflow-y:auto;padding-bottom:16px}
+.side-logo{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid rgba(251,246,235,.18)}
+.side-logo img{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px;flex:none}
+.side-logo .t1{font-weight:800;font-size:16px;line-height:1.15;color:#fff}
+.side-logo .t2{font-size:12px;color:var(--gold3)}
+.side-score{margin:12px 14px 4px;background:rgba(0,0,0,.22);border:1px solid rgba(242,201,76,.45);border-radius:12px;padding:10px 12px}
+.side-score .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold3);font-weight:700}
+.side-score .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.side-score .row b{color:#fff}
+.nav-group{padding:12px 14px 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,235,.6);font-weight:700}
+.nav-item{display:flex;align-items:center;gap:10px;width:calc(100% - 16px);margin:2px 8px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#FBF6EB;font-size:15px;text-align:left;min-height:44px}
+.nav-item:hover{background:rgba(251,246,235,.12)}
+.nav-item.active{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.nav-item .ic{font-size:18px;width:24px;text-align:center;flex:none}
+.side-foot{margin-top:auto;padding:12px 16px 0;font-size:12px;color:rgba(251,246,235,.65);line-height:1.5}
+.main{margin-left:264px;min-height:100vh}
+.topbar{display:none}
+.hero{background:linear-gradient(120deg,var(--red-deep) 0%,var(--red) 45%,#8E2227 100%);color:#fff;padding:26px 28px 22px;position:relative;overflow:hidden}
+.hero::after{content:"🎄 🎁 ✨ 🎅 ⭐";position:absolute;right:18px;top:12px;font-size:26px;letter-spacing:10px;opacity:.55}
+.hero h1{font-size:30px;font-weight:800}
+.hero h1 .gold{color:var(--gold3)}
+.hero p{color:#FBE9E7;font-size:15px;margin-top:6px;max-width:640px}
+.hero .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.content{padding:20px 28px 60px;max-width:1100px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:20px;color:var(--pine);margin-bottom:4px}
+.card h3{font-size:16px;color:var(--pine);margin:12px 0 6px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.gold-bar{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold3),var(--gold2));margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;min-height:44px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 3px 10px rgba(176,42,48,.3)}
+.btn:hover{filter:brightness(1.07)}
+.btn.green{background:linear-gradient(135deg,var(--pine),var(--pine2));box-shadow:0 3px 10px rgba(31,92,61,.3)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231A05;box-shadow:0 3px 10px rgba(169,126,31,.35)}
+.btn.ghost{background:#fff;color:var(--pine);border:1.5px solid var(--pine);box-shadow:none}
+.btn.small{padding:8px 12px;font-size:13px;min-height:38px;border-radius:10px}
+.btn.big{padding:16px 26px;font-size:18px;border-radius:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.game-tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);text-align:left;width:100%}
+.game-tile:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.game-tile .emoji{font-size:30px}
+.game-tile h3{font-size:16px;color:var(--pine);margin:6px 0 3px}
+.game-tile p{font-size:13.5px;color:var(--muted)}
+.game-tile .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--red);background:var(--red-soft);border-radius:99px;padding:3px 10px}
+.pill{display:inline-block;background:var(--green-soft);color:var(--pine);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.gold{background:var(--gold-pale);color:var(--gold)}
+input[type=text],input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+label.f{display:block;font-size:13.5px;font-weight:700;color:var(--pine);margin:10px 0 5px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.form-row>*{flex:1;min-width:140px}
+.score-chip{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--pine),var(--pine2));color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.score-chip.red{background:linear-gradient(135deg,var(--red),var(--red2))}
+.score-chip.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231A05}
+.score-chip .nm{font-weight:800;font-size:17px}
+.score-chip .pts{font-size:26px;font-weight:800}
+.score-chip .pts small{font-size:13px;font-weight:600;opacity:.8}
+table.scores{width:100%;border-collapse:collapse;font-size:15px}
+table.scores th,table.scores td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.scores th{color:var(--pine);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+table.scores td.num{text-align:right;font-weight:800}
+.feud-answer{display:flex;justify-content:space-between;align-items:center;background:var(--green-soft);border:1.5px solid #BFDCC8;border-radius:12px;padding:14px 16px;margin-bottom:8px;font-size:17px;cursor:pointer;min-height:52px;width:100%;text-align:left}
+.feud-answer.revealed{background:linear-gradient(90deg,var(--gold-pale),#FFF6D6);border-color:var(--gold2)}
+.feud-answer .pts{font-weight:800;color:var(--gold);font-size:20px}
+.feud-answer .hid{color:var(--muted);letter-spacing:2px}
+.trivia-opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;margin-bottom:9px;min-height:52px}
+.trivia-opt:hover{border-color:var(--gold2)}
+.trivia-opt.correct{background:#D9F0DE;border-color:var(--pine2);font-weight:700}
+.trivia-opt.wrong{background:#FBE3E3;border-color:var(--red)}
+.jeop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.jeop-cat{background:linear-gradient(135deg,var(--pine-deep),var(--pine));color:#fff;font-weight:800;text-align:center;padding:12px 6px;border-radius:10px;font-size:14px;min-height:56px;display:flex;align-items:center;justify-content:center}
+.jeop-cell{background:linear-gradient(135deg,var(--red),var(--red2));color:var(--gold3);font-weight:800;font-size:22px;border:0;border-radius:10px;padding:18px 4px;min-height:64px}
+.jeop-cell:disabled{background:#E8E0CE;color:#9A8F7A;cursor:default}
+.jeop-cell:hover:not(:disabled){filter:brightness(1.1)}
+.bingo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:420px}
+.bingo-cell{background:#fff;border:1.5px solid var(--line);border-radius:10px;min-height:64px;min-width:0;font-size:13.5px;font-weight:700;color:var(--pine);padding:6px 4px;overflow-wrap:anywhere;word-break:break-word;line-height:1.25}
+.bingo-cell.marked{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border-color:var(--red)}
+.bingo-cell.free{background:var(--gold-pale);border-color:var(--gold2);color:var(--gold)}
+.caller-ball{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231A05;font-weight:800;border-radius:99px;padding:6px 14px;margin:3px;font-size:14px}
+.buzzer-btn{width:100%;min-height:120px;border-radius:20px;border:0;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 8px 22px rgba(176,42,48,.4)}
+.buzzer-btn.green{background:linear-gradient(135deg,var(--pine),var(--pine2));box-shadow:0 8px 22px rgba(31,92,61,.4)}
+.buzzer-btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231A05}
+.buzzer-btn:disabled{opacity:.45}
+.buzzer-btn.winner{outline:5px solid var(--gold3);transform:scale(1.03)}
+.big-q{font-size:22px;font-weight:800;color:var(--pine);margin:10px 0}
+.timer-ring{font-size:34px;font-weight:800;color:var(--red)}
+.progress{height:12px;background:#EFE6CF;border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--pine2),var(--gold2))}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{color:var(--pine)}
+.check-item{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15.5px}
+.check-item input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+.check-item.done span{text-decoration:line-through;color:var(--muted)}
+.note{background:#FFF6D6;border:1.5px solid #F0DFAE;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.note b{color:var(--gold)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab-btn{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:700;color:var(--pine);min-height:40px}
+.tab-btn.active{background:var(--pine);color:#fff;border-color:var(--pine)}
+.scramble-letters{font-size:34px;font-weight:800;letter-spacing:8px;color:var(--red);text-align:center;padding:14px;background:var(--gold-pale);border-radius:14px;border:1.5px dashed var(--gold2)}
+.emoji-big{font-size:44px;letter-spacing:6px;text-align:center;padding:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pine-deep);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snow i{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+/* TV mode */
+body.tv .sidebar,body.tv .topbar{display:none}
+body.tv .main{margin-left:0}
+body.tv .content{max-width:1500px;padding:28px 40px}
+body.tv .hero h1{font-size:44px}
+body.tv .card h2{font-size:30px}
+body.tv .big-q{font-size:34px}
+body.tv .trivia-opt{font-size:22px;padding:20px}
+body.tv .feud-answer{font-size:26px;padding:20px}
+body.tv .buzzer-btn{min-height:180px;font-size:36px}
+body.tv .jeop-cell{font-size:34px;min-height:96px}
+body.tv .bingo-cell{min-height:96px;font-size:18px}
+.tv-exit{position:fixed;top:14px;right:14px;z-index:80}
+/* Print: score sheets only */
+@media print{
+  .sidebar,.topbar,.hero .cta-row,.btn-row,.toast,.snow,.no-print{display:none!important}
+  .main{margin-left:0}
+  body{background:#fff}
+  .print-sheet{display:block!important}
+  .panel{display:none!important}
+  .panel#printPanel{display:block!important}
+}
+.print-sheet{display:none}
+@media (max-width:899px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease}
+  body.menu-open .sidebar{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .main{margin-left:0}
+  .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--pine-deep),var(--pine));color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+  .topbar img{width:36px;height:36px;border-radius:8px;background:#fff;padding:2px}
+  .topbar .tt{font-weight:800;font-size:16px;flex:1}
+  .menu-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:44px;height:44px;font-size:20px}
+  .hero{padding:20px 18px 16px}
+  .hero h1{font-size:24px}
+  .content{padding:16px 14px 70px}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .jeop-grid{grid-template-columns:repeat(5,1fr);gap:5px}
+  .jeop-cat{font-size:11px;min-height:48px;padding:8px 3px}
+  .jeop-cell{font-size:16px;min-height:52px}
+  .bingo-grid{gap:4px}
+  .bingo-cell{min-height:56px;font-size:11px;padding:4px 2px}
+}
+
+/* ---------- FREE DEMO banner + locked-game modal (demo build only) ---------- */
+:root{ --demoH:48px; }
+body{padding-top:var(--demoH);}
+.demo-banner{
+  position:fixed; top:0; left:0; right:0; z-index:61; min-height:var(--demoH);
+  background:linear-gradient(110deg,#1F5C3D,#2E7D52); color:#FBF6EB;
+  display:flex; align-items:center; justify-content:center;
+  gap:6px; padding:6px 12px; font-size:14px; line-height:1.35; text-align:center; flex-wrap:wrap;
+}
+.demo-banner a{color:#FFD97A; font-weight:700; text-decoration:underline; text-underline-offset:2px;}
+.demo-short{display:none;}
+.sidebar{top:var(--demoH);}
+.topbar{top:var(--demoH);}
+.demo-modal{position:fixed; inset:0; z-index:70; background:rgba(20,26,30,.55); display:flex; align-items:center; justify-content:center; padding:16px;}
+.demo-modal-card{background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 35px rgba(0,0,0,.2); max-width:460px; width:100%; padding:24px;}
+.demo-modal-card h2{font-size:20px; margin-bottom:8px; color:var(--pine);}
+.demo-modal-card p{font-size:15px; margin-bottom:10px;}
+.demo-modal-card .btn{display:block; width:100%; text-align:center; text-decoration:none; margin-top:12px;}
+.lock-badge{font-size:12px; margin-left:4px;}
+@media (max-width:650px){
+  :root{ --demoH:56px; }
+  .demo-banner{font-size:13px;}
+  .demo-full{display:none;}
+  .demo-short{display:inline;}
+}
+@media print{ .demo-banner{display:none!important} body{padding-top:0!important} }
+</style>
+</head>
+<body>
+
+<div class="demo-banner" id="demoBanner"><span class="demo-full">✨ <b>FREE DEMO</b> — Christmas Party Games App · 2 games free to play — <a href="https://www.etsy.com/shop/DesklyTools" target="_blank" rel="noopener">Get the full 12-game app on Etsy →</a></span><span class="demo-short">✨ <b>FREE DEMO</b> · <a href="https://www.etsy.com/shop/DesklyTools" target="_blank" rel="noopener">Get the full app on Etsy →</a></span></div>
+<div class="demo-modal" id="demoLockModal" style="display:none"><div class="demo-modal-card"><h2>🔒 This game is in the full app</h2><p>You're playing the <b>free demo</b> — Friendly Feud and Christmas Trivia are fully playable here. The other 10 games (Jeopardy, Bingo, Name That Song, Charades, Scavenger Hunt, Emoji Pictionary, White Elephant, Would You Rather and Word Scramble) are in the full app.</p><p><b>Want all 12 games?</b> Get the full app on Etsy — one-time purchase, yours forever, works offline.</p><a class="btn gold" href="https://www.etsy.com/shop/DesklyTools" target="_blank" rel="noopener">Get the full app on Etsy →</a><button class="btn ghost" id="demoLockClose" type="button">Keep playing the free games</button></div></div>
+<div class="snow" id="snowLayer" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<div class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADwAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD78ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqjpOs6Xrti15pF9FeQLK8JkiOQHU4Yfga5L4nePdP8ACHhO6hiuo21i4iMdrbq2XUsMeYw7KM556nAryX4IfECw8OX9z4d1u6EFleOJYLiQ4SKXGCGPYMAOemR71lKqozUT06GWVKuGlXSem3n3/r1PpWimo6SxLJG6ujDIZTkEexp1anmBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFIWCqWYgAckntS1+fv7Tfx68R+PviHc/C7wLc3a6FbXP2CWOwJ83VrndtZPl5MYb5VQcMQScjGNKVJ1HZETmoK7PrvW/j78GfDupNYat8R9BiuUOHjiuPOKn0PlhsGsv8A4ae+Av8A0UvSf++Zf/iK+Z/B/wCwr4t1TQYrzxb4vsfD9xIoYWFram7eL2dt6qG9lyPc10R/YEH/AEVV/wDwTj/49W3s6K3kZ89V9D3b/hp74C/9FL0n/vmX/wCIo/4ad+Av/RS9J/75l/8AiK8J/wCGBB/0VV//AATj/wCPUf8ADAg/6Kq//gnH/wAeo5KH839fcHNV7Hu3/DT3wF/6KXpP/fMv/wARS/8ADTvwF/6KXpP/AHzL/wDEV4T/AMMCjt8VX/8ABOP/AI9Sf8MCf9VVf/wTj/49RyUP5v6+4Oar2PoHTf2jPgfq2pR2Nn8S9C86Q4UTStCpP+84A/Wu+1ewXX/DFxY2+p3Nmt3FhLyxkCyKDghkbkc+voa/Mbxj8C9T0H9o8/B3Rdbh1W+kgSWK7uYvsySM0DTbCMtt+7tBzjJGcCu8+AX7Quv/AAZ8Tt8P/iJHff8ACNpObd4bhSZtGkzyVXqYu7IOn3l7gk8NFr3HcdOvKLUmra7+Z7N8RPhHrnhK3l1yO+Or6cXHm3JBE0WeAZAScjPG4H6gVyXhHwhq/jLxEuj6RGu/bvlmkyEhTpuYj34AHJr7FY6V4n8Lt5M8F9puo2x2ywuHSWJ14ZSOCCDkGuO+EvgK68D+Hb6LUhEb+6uSWeNt2Yk+WPn35bH+1XlSwy51bY+uoZ9NYaXPbnVref8Aw3+RZ+H3w6h8A2szHXr6+eWMLJHI2y3TBzuWPnB989K63TNW0vWrI3mkahbX0AcxmW3kDqGHUZHevLPjL4zux5Hw+8N75tW1Pak4hPzJG3AjB7M/f0XPrXb+APB1t4I8FwaRG4luGPnXUw6SSkDJHsAAB7CtoNJ8sVojyMTTlKksTXl78novLv8A5HUUUUVqecFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAGZ4kvJtO8Hatf25xLb2c0yH0ZY2I/UV+eP7FukWmu/tOxahqUYnm0/SrjUITIM4mJSPf9QJX59Tmv0G8Zf8k51/8A7Btz/wCimr4I/YV/5OHvf+xdl/8ARsFdVH+HMwq/HE/RKj8Kztbkki0ljE5UllXIODjNfOp/af8AhifB2ta5HrN6JtMlMH9mXCGG6unyQvlIScqSD8x+7g7gO/E3Ju0Y3O2FOLjzSlb/AIB9N96K+Vf2cNL+J/xA+Jl38bvHWtX9hpklu1rpOhpK4hkhfo2wnHlrjKkjc7ZbIGM/S194k8O6Xdm11LXtMs5wATFcXccbAHocMQa1lGzsYXNSisL/AITTwf8A9DXof/gfD/8AFUv/AAmng/8A6GvQ/wDwPi/+KpWYXR8g+OSIf+CqWktKQiyQW4UtxuzZyAfqMV3Pxx+BemfFLRf7V0vybHxVaxbbe6b5UulHSGY+n91+q+44o/aY+D2u+ObnRfi78KZ1u/EOkKoMdlIrPdRxuXjeFgcNIjbvl/iBI6gA+YW/7XnifSLddO8X/C2ZdWi+Wfy5ZLTJHUmKSMlD7Zx6VpUhVm41KO6VjShVoxjKlW2buc58Bfj54g+Bvi6b4e/EK3vV8OJcGKe2mUmbSJSeXQd4znLIPXcvUhv0K0/ULHVtKt9T0y7hu7O5jWaG4gcOkiMMhlI4IIr8xfjF8W/D3xXghvm+Hdzo+uW+Ej1RLzfviHWOVfLG4D+E5BX6HFe9/sJeOdQvNL8R/D2+uJJrawEeo2IY5EKyMUlQei7grAerN61vVpuUPaNWfVHLGUYz5Iu66H0VF4N8J+DPGOr/ABE1fVGElw5cSXrAJbF+GCHqSeg7gcCsPW/2gPCtnIYNEsr3V5i21SF8mM/Qt8x/Ba9E8R+GtH8V6G2k63bNPbF1kAVyhDKeCCOR3/OodD8G+F/DaAaLodnaMP8AlqqbpD9XbLfrXnOMlpHRHswxFCS58SnOS0SvZWW3mReCtf1HxL4Pg1bVdFl0m4kZh9nkzyAcBhkA4I9RXQ0UVolZanBUkpSbirLsFFFFMgKKKKACiiigAooooAKKKKACiiigAooooAxPGX/JOtf/AOwbc/8Aopq+Cf2Ff+Th73/sXpv/AEbBX3t4y/5J1r3/AGDbn/0U1fBP7Cv/ACcPef8AYuzf+jYK6qP8OZhU+OJ+gerW0t1pjRwjc4YMB64rwTxL+zH4G8VfFCHxvqWh3Sz7/NvLCIqttfyDo0q4znpu2kb8c98+/wCoXZsrFpwm9sgAE8ZNYEviqSC0lupxZxQxKzySu21UVRlixJwAMHOelcEp8krptM9KlCU4W5U1fqaWg2EtlZyJJEIlO0JGMDaoGBwOg9q8J+IX7HXgX4hfErVfGl94k16zutTkE08MXkyIrhQvyl0JAwo4zx2q58Lv2hda+LPx51Hw94W8KRTeCtNt2+0a8zOrmX+AgHja5BCp97A3HA4r3qW9s7eTy57uCJ8Z2vIFOPoTXRBSo6LQ5KslWk2z5T/4YH+Hn/Q4+I/+/Vt/8boH7BHw9H/M4+Iv+/Vt/wDG6+qP7U03/oIWv/f5f8aP7U03/oIWn/f5f8av29TuZeyh2OT+FPww0T4R/DiHwdoV5fXdsk8ly014yl2dzlsBQFUcDgD9Sa7Vo0Y/Mit9RmoY7+xmlEUN5byOeipKpJ/AGrFZNtu7NEklZHFfFqKJfgF43IiQEaDe/wAI/wCeD18d/sF/8ld8Uj/qCxf+jxX2R8W/+SA+N/8AsA3v/oh6+N/2Cx/xd7xT/wBgWP8A9Hiumn/BkYz/AIkT75ooorlNwooooAKKKKACiiigAo70UUAFFFFABRRRQAUUUUAFFFFAGJ4z/wCSc6//ANg25/8ARTV8EfsKf8nD3n/Yuzf+jYK+9vGX/JOdf/7Btz/6Kavgr9hX/k4a9/7F6X/0bBXVR/hTMKnxxPv7Xv8AkDk4zh1P618QeIv2dPila+Kr7wh4O8WTjwD4guhdXr3NyCbbDFisiH5pDzwV4fC78YzX3bcyW8Vq73W3ysYbcMg/h3rIN94e+8YI/wDvzXF7SVOV4tfM74RVSHK4t2fT8jnvhP4M0HwF4HHhrw7Zi3s4CCznmSeQj5pJG/idu57cAYAFeR/Er9jrRviL8UtW8aS+PdWsZdSkWV7ZrVLgRkIFwjMQQvy8L2r1mz+MHw7m+MMfws0/VRJ4haF52toYGMcZVd5RnA2h9vzbT2684FegVrTlOnrfVmFbkqSemi6Hx3/wwLof/RS9T/8ABZF/8VQP2BdD/wCil6n/AOCyL/4uvsT8Kp6tqllomh3WrajMIrW2jMsj9cAenqT0A7k1q8TU7mUcPGTslqfL/hP9iLQ/C3jvSPEp+ImsXB027jvFhis44GcowYLvDEqCRg47ZHeui8SftaeHfDn7Rf8AwrGbwxezW0V9Fp1zq4nUeXNJtHyxbcsgLgE7gepAOOcvxF8e/GGoXsraD9n0e0XOxDEs0jD1ZmyM+wH4mvl74ixzXH7d9+ixO8sviu0+RRy5aSA8D3zkUYeqsTJqWtkdePy6rgIQlOy5vnsfol8U4J7v4G+MrW1hlnnl0S8jjiiQu7sYHAVVHJJPAAr5J/Yh8MeJtC+KviWfW/Der6ZFJo8SJJfWUsCs3ng4BdQCcc4Fd3rfxj+INt4n1O2s9fVbeG8mjiAtYj8iyMF5K+gFWPCvxb+IOqeO9F06815Xtri+hilT7NEu9GcAjO3jg1yxxsVFwtuelPhzEW9q5LRX6/5Gv8Pf2s/D3xA+PTfDq18MXtnbzyTw2GpyXCt57RBmO+LHyBgjEcntnGePomvy6+Ack1n+1zpl1EhWW1m1OUAr9wpbXByR2wRzmvqfw18evF1jfwt4gaDVbNsecohWOVR3KFcDPsRz7Vti3CjNR7nn5dgK+NpynTt7p9PUVW0+/tdU0m21KxlEttcxrLE4/iVhkGrNQc7TTswooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUV4B+0x+0HN8HdHs9E8O2cdx4m1SJpYJblN0FrErbTIwyN7E8KvTgk8DBqEHN2RMpKKuz2zxFaC/8H6rYm4ithPZzRGaY4SPdGw3N7DOT9K+Xv2aPgroXw4+LM2tab8XfCniyWTSpLNrHS3XzVJeNi4AkbKjYR07ivF/Gf7XvjHxv8C7zwFqugadHf6hGba91eCRkEkO4HCw9FYgbWO4jBOAM8eMeAPF938PvibovjTTbWKe50u4E6wMxjWVcFWQsOQCrEf0NdtPDzUWmznnWi5J2P1w17H9kHdnHmL0+tfEXiX44fHLwtrmsfDfV/DNtceKtRuPL0K+sIcKYnYgGJOkpAxtY42nO/pWo/7eFzceNrEP4Agi8LkKt9HJcGa95+80ZGE+XspGWx1Unj6x0zTtB8S6Vp/ibR7xLiyu7dbmyuBGCRFIoIKk8jIIyPwNcU6UqUuacL3O+lWjOHKpuLX6nlv7N3wQsPhtpN5r2ssmo+MdQUG91Bz5nkhvmaKNjyRnln6ueegFc/8AE74G/H/xX8VNW1/wt8aH0zRrl1a0sDe3Vt9mQKBs2xArwQTu6nPNfSVhp8WnwukbM5c5LGrdEKs170tzKrCDdobHxmf2a/2oP+i9H/wb3/8A8TXrvxTt9a8Pfs46DoOu66+r6or21te6gy7TdukZZnI92UGvb68U/aJkMmleHNOB4uLxyV9cKF/9nqMTVcqbud2T0l9cp+v5anz4Ledhn7PKQf8Apmef0rbXXtSS+ttU/sTSpNYtYRb2+tS6Wj38MYXaAs5GRgcA9QOhFfY9zMmm6SZAm4QqFCjjPQCsq38StNdRwmzUb2C5D9Mn6Vx+y9m7KVrnuSzlYmN5UFJLu1/kfGJtrgnmCb/vhv8ACnJFdxyLJHFcIyEMrKjAqQcgg9jX2lqOvfYdQe2W1D7AMsWxkkZ9KlttaE+j3F89vs8k4Kg53fj+NT7CN7cxt/b9TlUvY6P+9/wD4+uNbvpZb66g0LSbPUNQQx3+qWelJDd3inlhLKoyd2Buxjd3zWN9nuFG5oZVHqUIx+lfZkXigyXCIbJQrMFyH55P0rD+NMvlfBjVR03vCn5yr/hTlT505c17Cw2aqnUjRjQUeZ9H39ET/B4MPgloIY5/dyYz6ea+K7muP+FcXk/Bvw8nraBv++mJ/rXYV10/hR8zjXfEVH/ef5hRRRVnMFFFFABRRRQAUUUUAFFFFABRRRQBHPPDbW0lzcSLHFGpd3Y4CqBkk+2K/PL9qn46+A/i5baFpvg2wuZ20y4mkk1W7t/JLIwChIuclGPzHcB91eOtfoHrNgdV8O3+mLIIzdW0kAcjO3ehXOPbNflF8Svg745+EOoWVj4ysLeNLsOLS6tpxNFOIyAxBHIPzKcMAcGuvCRi5Xe5z4htKy2O3/Z1/Z6uPjTqt9qOq6hPpnhrTZFinngUGa5lI3eVGWyFwpBZiDjcoAOePfPHv7DfhF/CM83w71fVrXWoELxQajcLPDdED7hO0FCegYHA7iqP7DfxE8Pw+EtW+G19dwWmrfb21CzSVgpvEdEVgmfvMpTkdcMCOhx9VeLvF3h7wN4RvPEvifUYrHTrRC7ySHBc9kQdWY9Ao5Jp1qtRVLIKdODhdn4/RolpqyRanaSlIZwtzbbvLchWw8ef4W4Zc9jX6wfCr4h/Dbx14RS3+G2p281jpUUVs1kkTwvZrtwiMjAEDC4BGQdp5OK/KrXtTl8ReMtU1lbcpLqd9NdCBBkqZZWYIAOp+bFfcP7Gnwo8e+ArrxTrXjLw/caLFfxW1vaw3TKJZNhdmbYCdoG9Rzgk544rXFRThdvUzoNqVkfWNFFFecdgV4f8ZwdQ+LPgbR+oacMR/vTxj/2U17hXiHjQ/wBoftY+FLMEEW0UTlfQgyyf0FZVvhseplOldz/ljJ/gexaraPfaZJbxyLGSQdzdODmsWy8PzR38UjXVuyxuHYISScVb8UORpMS5IDSjIHfANYehDPiC2A9SePoazqNc6TRnQjNUXJPTXoa2qaHPd6pJcJdQIHwdrkgjjFWItHkTw5NY/aI90jbt4+6OnH6VzWqNu1q7LHJ81up960smPwEBnAkmwfpu/wDrVKlHmlp3NJQmoQXN1XQktvDk63kbPd25VXDEISScHNcz8fJfL+EEq/8APS8gX/x4t/StHSSTrlptxnzQBj071gftEzeX8LLWMH7+oJ+kchoTXs5WRvQjL67SUnfU7rwDD5Hwt8OxemnQH80B/rXR1leGI/J8EaNDjGyxgX8o1rVrqjsjya7vUk/NhRRRTMgooooAKKKKACiiigAooooAKKKKACviT9vCz8aSar4a1F7dm8G28LKs0agiK9diG809RlAgXPH3h1r7bqve2NlqVhLY6jaQXdrKNskFxGJEcdcFWBB/GtKU+SXMROPMrH43S6bq1jYWWrT6dfW1rc5e0vJIXSObBxmNyAGwR1U0+71XXNclgh1DU9T1N1OyFLi4kuCCeMIGJ59hX6q/F74Vaf8AFX4PXPgVr3+yV3xTWlxDCHWB4myvyZHy4ypAI4PFeT/Az9k4/Cj4mjxprHi6HWbiC3kgtbeCyMKoz4BdizMchQQMY+8ea7ViouN3uczoSTstj4S8K2nieD4m6Ra+HdImufEdvqETWunyW5ZzPG4YK8bdgV+bOMDJOK+uv2jrX9oR/jHFP8N/+E/GnS6Xbvcx6LNL9kiufmDrHtIHQIT7n3r62i8MeG4fFUvieHQNMTWpo/Jk1JbZBcOn90yY3EcDv2Fa2KxnibyTsaxo2Vrn5rC1/bIHb4sf9/Z/8aX7N+2P6fFj/v7P/jX6UYHpSYFL61/dQew82fmv9l/bI9Pix/39n/xr0T4Yal8UfCGrWHir4oaF4nN7aXhQ3euK5kuYmQjYrv3ALYFfcmPaoL6wstTsJLLULSC6tpBh4ZkDq31BrGvU9rHltY7cBUWFq871TTTXkzhE+M/w1urRGuNYZNwBMU9nISp9wFIzTo/i78L4W3Ra1FGcYylnKD/6BU7/AAc+G7yF/wDhGYwT2WeUD8Bu4pP+FNfDf/oW1/8AAmb/AOKrltV8j0ObLv7/AP5KV2+Lfwskcu+sQOx6lrKQk/8AjlPPxg+GRg8k65GY+mz7HLj8tlS/8Ka+G3/Qtr/4Ezf/ABdH/Cm/hv8A9C2v/gTN/wDFUrVPIObLv+nn/kpBH8W/hbFIHi1mFGHQrZyA/wDoFeafELxZH8WvEmkeD/CNvPNAsxkeeVCm4kbS2DyEVSxJPXP5+pf8Ka+G/wD0La/+BM3/AMVXRaB4T8OeF4Hi0HSLaxD/AH2jBLv9WOSfzocJyVpWsXTxWDw8va0VJzW3Na34GpbQJa2cVtHnZEioufQDA/lUtFFbnjN3CiiigAooooAKKKKACiig/wBRQB4r4p/as+C3hHxZe+HNS8R3U19YymC5FlYyzpHIpwyb1GCQeDjODxWTF+2b8B5ZlRte1WIH+N9JnwPrhTX52+MwW+J/iQZ5Or3Y5/6+Hr6bn/YJ8YnTPPsfiBoU9wUDLFLZzRITjON4ZsfXbXc6FKKXMzmVWcnoj7N8FfErwH8RLJ7rwX4p07WFjGZI4JMSxD1eNsOv4iuqr8hdT0v4hfA/4siG5a58P+JtMZZIp4JNwZT0ZWHEkbDPB4PIIyCB+m3wR+JsPxa+C+l+LvKjgvWDW2oW8f3YrmPhwM/wnhh7MKxrUORc0XdGlOpzaPc9Eorybxp+0r8GvAesy6PrXjCGbUYW2TWunQvdvE3cOYwVU+xOfatj4f8Axv8Ahh8T52tPB/iq2u75U3tYTI1vcBR1IjkALAdyMgVlySte2hfMr2ueg0Vz/jDxz4R8AeHzrfjLX7PR7HdsWS5fBkb+6ijLO3soJrzHTf2t/gLqWpiyHjU2jM21Zb2xngiOf9tkwB7nFJQk1dIHJLdnoHxD+Jvgv4W+G4tb8a6wLC2mmEECrE8skz4J2oiAk4AJJ6AVa8C+PfCvxI8HxeJvB+qrqGnSO0RcI0bRyL95HRgCrDI4I6EHoa+VP29Ly1v/AAR8P72wuobq1nu7qSKeBw6SKYUIZWHBB9RXT/sHE/8AChNez/0H5P8A0nhrV0l7Ln6kKb5+U+qK8r8V/tF/CHwV8RP+EK8ReKlttVRkScLbSSRWxcAqJZFUqpwQTzwDzitkfGb4Wt8Rz4AXxxpB8RmU2/2ASnd5uP8AVbsbd/bZnOeMZr81/wBo/wD5Ok+IOf8AoJyf+i0p0KPPK0gqVOVXR+sSsrqHRgykZBByCKWvOLr4tfDXwHpHh/SPGHjTSdHvrqwgeK3upsOVKABiBnauc/M2BwfSvRYpY5oEmhkSSN1DK6HIYEZBBHUVg00aJpkV7e2mnafNf39zHb20CGSSWVtqoo6kmuN/4XF8NQcf8JTB/wB+Zf8A4isfxz48+GfiC+v/AIRXHxA0ex8SXoWBLRpcukuQyoe24kD5Mg89M15N4p+C3iHwr4UvNfvdW0ya3tVVnSHzN7bmC8ZXHesa0qkNloevlmFwmIVq1RqV7JL/AIZnuP8AwuL4a/8AQ1Qf9+Zf/iK2vD/jXwt4qnmh0DWre9lhUO8ahlZVPGcMAcZ718leC/B1/wCN/EbaNp13b28ywtOXuN23CkAj5QTn5hXuXw7+F83w51268T+JfEGnrGlu0CeWxSNQxBLOz4/ujA96yp1Zye2h2Y/LMHhouKqPn6L+kexUVyUPxQ+H896LSPxbpnmk4G6Tav8A30Rj9a6uN0liWSN1dGAZWU5BB7g10qSex4NSjUp/HFr1Q6iqGra3o+hWX2vWdTtbGHs9xIEDH0Gep+lZGl/ELwTrV6LPTfE2nzzscLH5mxmPoA2M/hQ5JO1xxo1JR5oxbXext6nqdho2k3GqapdR2tnbpvlmkPCj/Pasvw1408M+Lln/ALA1RLtrfHmpsZHUHODtYA4ODzXO/Gw4+CWsc/xQf+jkrzD9nL/kd9ZOf+XBf/RgrKVRqoono0MBCpgqmJbd4v5dP8z6QornNa8e+DvDt79j1nxFY2twOTCX3Ov1VQSPxq3onivw34kVjoWt2V+V5ZIZAWX3K9R+Va8yva55zoVFHncXbvbQ2KKKKZkFB7fWikPb6igD8b/GP/JUPEX/AGGLv/0oev2LtP8Ajwg/65r/ACFfjr4yOPid4jJ7axdn/wAmHr7Tl/b28G2+mhLLwD4gnnRAFSa4gjQkDuwLED8DXoYinKajyo5KM1Fu5y/7ftppy+JfA18gUajJa3kUhHUxK8RXPsGZ8fU15h4A+JuvfD79jDxfa6HeSWt5rfiKLTra4jJDwK1oHndD2bYiqD1G/PUVwXxQ+Jnin40fE3/hIdXt83EgWzsNNs1Z1hj3HbFGOrsWYknqxPQDAHvPxO+AWt+B/wBgzQZJYHfV9O1Vtb1qFPm8gXEflMOOoiAhUnpwx6VaShGMJCu5SconiXwm8H/DDxPqF9N8UPiWnhKxt9oggihMk90xySQdrKqjuSCST2xms7xfbaJ4A+K8Nz8LfH/9u2lm0d5p+s20bQywyAn5HBA+ZSOccMrD1IrY+D8HwPvdSvtP+Mtzr+nI5VrLUNNlbyk4O5JVVGb0IYDHUHHGe81e2/YzsPFVlpWnzfELVrSaQJcapb3Plw24JxuxIqu4HU7V4HTPSrcmpPf9CEtOhg/tK+PNa+IHjbwtr2ol47K68MWN7aW4yI0aZWM5T38xWUn0RR2qXwp8Mvgj458GaZBpPxkl8O+M5I0FxYeI7VYrV5iPmWORcDbnIB3knjIBPHvPxs8Rfsw6TqmifBXxh4a1jydCtIoYNV0lfm0pHQFV37t8mV2sw2uOQSCa+XPi54O+GHha7sJfhn8TY/F9neb/ADYHtyktmBjbvbAVs5IxgEY5FRTlzRSV0VJWbb1PZP2oPAI+GH7N3wn8DjVTqjWFze77vbtV2dRI2xcnCAuQBnoBXnXgb4+at8Nf2btW8CeEvNtte1fVJZ5dT6fY7cwxp+6PeVirDP8ACOepGKvizW9a1n9jb4fxavcTzx6f4g1OxsnmJY/Z1hhYKCeoVndR6Bcdqx9H+EGveIv2edS+KWg77yLSNSktNRskTLxQCKNxcJj7wBchh2GG6A04xXLaff8AUTb5rxPRv2XPgHrnxE8bWPj3VjNY+F9JvUulnYHfqE8bhwkZP8IYAu/4DJyR57+0d/ydJ8Qf+wnJ/wCi0r2r9k/9o7/hFbq0+F3je7/4kdxJ5elahKeLGRjxC5/55Mx+U/wsf7p+Xxf9o8f8ZSfEH/sJv/6KSiHN7V83Ycrcisejftf+BbzRvGfhnx5GXlsde0i2t3Y8iK4ghVdnsGQqw9w9e6/s9fHGztv2KdU1fW7gTXvga3e1lR2+aWMLm1H/AAIFYh7oa9C+L3w3/wCFofsoSeHreESapDp8F9pvr9piiDKo/wB4bk/4HX5jWmtaxp2hanodreTW9jqZh+22o4ExhcvGGH+yxJrKmlWp8r6Fybpyuup3nwi8M6z8XP2ltHsrm4la4vdSOrandKeVRJPOlfPYk/KPdlr9KPjH/wAkQ17/AHI//RqV8/fsLfDn+y/A+r/EvUINtzq8n2GxLDkW0TfOw9nk4/7ZCvoH4yDPwQ14f9M4/wD0alc2NnzXS6I7srjavTfeS/M8Y/Z9B/4WzMP+odL/AOhx1mfFXxdqHjH4hz6dC8j2NlcG1s7VOQ7hthfHdmbp6DA9a0/2fOPizN/2Dpf/AEOOuX8T2t74N+L120sW6az1H7ZCGGBIvmeYh+hHH5+leRd+zS6XPuVCLzCct5KKsdNq/wACfFmk+EpdZa8sbiWGIzT2UW7eqgZIVjwxAzxx04zVz4KfEK40S+utA1Gd5dLNtLdQqTnyWjQuwXPQMoPHqB6mu51346+DpfA9y2nPdSalPA0aWkkDL5bspHzNjbgZ7E5xxXj3wt8KXnifxXcW9urCGDT7gPKDgKzxNGgP1LfoapqMZr2ZzQlVxGFq/X42S20sU5bjxN8VfiSg3ebfXrnyY5GIjtowM7R/dVQOe5PqTWv44+EWv+CdDTWLi9tdQst6pK0CspiY9MhuoJ4z644rL8AeIx4G+JVvqepW0vlQeZa3cQX50B+VsD1Ujp7GvTPir8WvDPiHwHJ4f8PTS3kl26GaVoWjWJVYNj5gCSSAOPepiouLcnqdNapiaWJp0qEf3el9P16abHPWnjS98Q/s3eI9D1W4ae50w2ximkbLvC0ygAnuVIxn0Iql8H7680uHxlqdgCbq30N5YsDJDBsg49uv4VneHNHuF+CvjPXpFK2z/ZbOIkcOwnV2x9PlH41u/AzUbHRdZ8S6vqsgSzttL8yYld3yiQZ4756Y704tuUb/ANbkV4QhQrxpq65lp5+7dHn2hw6RqniVF8T6zcWFrNueW9SIzsWPILDryep5r17wB8K4YfiDp/iLQfG+m6rpllJ5rPbEic8EBGUEhQc85PTtWHPo/wAHvF0lxd6R4iufCdyWJ+yahGPJPuvPA9g3HpXF+EL++0D4oadLo9550gv0t98BIW5QyBCMHkqwOcH270o2i1dXNK8p4mnNUpOLtqmtPy/Js+0aKKK9E+BCiiigD5U8Z/sO+E/E/jvU/EOl+NNU0aHULh7prEWkc6xyOxZ9rEg7dxJAOcZxmsSP9gHQBIPP+JmrOncJp0Sk/Qljj8q+xqK2WIqLS5n7KHY8f+Fv7NPwv+FOoJq+kadPqetIMJqmquJpYsjny1ACR59VGfevW7m2t7yyltLuCKe3mQxywyqGR1IwVYHggg4INS0VnKTk7tlpJaI+VPGf7C3gLW9Zlv8Awj4j1HwwkrFjZeSt3bofSMMVZR7biB2xU/gT9h7wD4a1+DVvFOv6h4oe3dZY7R4VtbZmByN6qWZxnsWAPcGvqSir9vUta5Hso3vY8K+Mn7LPgf4u+IG8Svf3+g6+8aRS3tmFkjnCjC+ZE3BIGBlSpwADnAryzSP2BNHj1VJdf+JF/eWStloLLT1t5HHpvZ32/ULX2RRRGvOKsmN04t3aPFviN+zR4G8dfCLQfAOny3Hhy00CQvp0tmokMe4EOHV/v7s5JJzu5z1rpfg/8IdC+D3w0bwjpd5caks9w91d3V2qgzyMAp+UcKu1VAXnpznNeiUVLqSa5W9BqKTufMd5+xL8OZ/isnii11jU7LSPta3jaBCieVuDbvLWT7yxkj7uMgcAgYxc+Iv7HXg34h/GC68cXPiXVtPj1CRJtQ06CONlmYAKxRzym4KM8HnJGK+kKKr2073uL2cexzninxb4R+G3go614n1a20fSLUJCskxJycYVEUZLMQOAAScV+VF5ayfFP9oC6tvCWlCwPiPW3+xWajiBZZSQT6BVJduwwewr9Hv2g/gs3xs+Hdpotrrf9k39hd/bLaWSMyQu2xkKyKCDjDcEcgjvk1xX7P37Klp8JPFL+MPEutwa3r6RtDaC2haOC0Vhh2G47mcj5c8AAnA5zW1GpCnFyvqZ1IylJLoe8+FfDem+D/BGleF9Hj8ux0y1jtIRjBKooGT7nqfcmpPEehWXibwte6DqBkFvdx7GaM4ZeQQR7ggGtSiuR67nRCTg1KOjR554A+Eul+BNaudWj1O51C6liMKGRFjWNCQTgDqTgc1r+NPh54d8c20f9qwvFdwqVhvICFkQehzwy55wfwxXWUVChFLltodMsbXlV9s5Pm7nhkf7N1kLkGbxZctBnlUtFVz+JYj9K9X8LeEdC8HaL/Zuh2nkxsd8sjndJM2Mbnbuf0HbFblFEacY6pFYjMMRiI8tWd1/XY888b/B/wAN+Mr1tSEs2mai/wDrLi2UFZfd0PBPuCDXK6d+zlpMN6smqeJLu7gByYoIVhLexbLH8q9topOlBu7RdPNMVTh7OE3Y57VfBeh6l8PpfB0dv9i014hGi23BiwQwYZ6ncAeevOetcz4R+DmgeGbHVre7up9VGpwfZphMojURZztAU9c85z2GMV6PRVOEW72MY4ytCDpxk7N3fqeH6j+zjYSXbvpPie5toSeIri3EpX/gQK5/EV0fgn4LaD4R1mPWbq9m1W/h5haRBHHEf7wQZy3uTxXptFQqME7pG9TNcXUh7OU9Pl+e4UUUVqeeFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf//Z" alt="DesklyTools logo" data-logo>
+  <span class="tt">🎄 Christmas Party Games</span>
+  <button class="menu-btn" id="tvBtnTop" type="button" aria-label="TV mode" title="TV mode">📺</button>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-logo">
+    <img src="data:image/jpeg;base64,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" alt="DesklyTools logo" data-logo>
+    <div><div class="t1">Christmas Party Games</div><div class="t2">DesklyTools · 12 games in 1</div></div>
+  </div>
+  <div class="side-score" id="sideScore">
+    <div class="lbl">🏆 Scoreboard</div>
+    <div id="sideScoreRows"></div>
+  </div>
+  <div class="nav-group">Play</div>
+  <button class="nav-item active" data-tab="home" type="button"><span class="ic">🏠</span> Home &amp; Teams</button>
+  <button class="nav-item" data-tab="feud" type="button"><span class="ic">🎤</span> Friendly Feud</button>
+  <button class="nav-item" data-tab="trivia" type="button"><span class="ic">🧠</span> Christmas Trivia</button>
+  <button class="nav-item" data-tab="jeopardy" type="button"><span class="ic">💰</span> Christmas Jeopardy</button>
+  <button class="nav-item" data-tab="bingo" type="button"><span class="ic">🎱</span> Christmas Bingo</button>
+  <button class="nav-item" data-tab="song" type="button"><span class="ic">🎵</span> Name That Song</button>
+  <button class="nav-item" data-tab="charades" type="button"><span class="ic">🎭</span> Charades &amp; Pictionary</button>
+  <button class="nav-item" data-tab="hunt" type="button"><span class="ic">🔍</span> Scavenger Hunt</button>
+  <button class="nav-item" data-tab="emoji" type="button"><span class="ic">😀</span> Emoji Pictionary</button>
+  <button class="nav-item" data-tab="elephant" type="button"><span class="ic">🐘</span> White Elephant</button>
+  <button class="nav-item" data-tab="rather" type="button"><span class="ic">🤔</span> Would You Rather</button>
+  <button class="nav-item" data-tab="scramble" type="button"><span class="ic">🔤</span> Word Scramble</button>
+  <div class="nav-group">Party tools</div>
+  <button class="nav-item" data-tab="scoreboard" type="button"><span class="ic">🏆</span> Scoreboard &amp; Buzzer</button>
+  <button class="nav-item" data-tab="settings" type="button"><span class="ic">⚙️</span> Settings &amp; Backup</button>
+  <div class="side-foot">🎄 One file, offline, no account.<br>Open in any browser — TV, laptop or phone.<br><b style="color:var(--gold3)">DesklyTools</b> · Simple Tools for Money &amp; Life</div>
+</aside>
+
+<main class="main">
+  <div class="hero">
+    <h1>🎄 Christmas Party Games <span class="gold">App</span></h1>
+    <p>12 festive party games in one file — Feud, Trivia, Jeopardy, Bingo, Name That Song, Charades, Scavenger Hunt and more. Put it on the TV, split into teams, and play. No PowerPoint, no internet, no account.</p>
+    <div class="cta-row no-print">
+      <button class="btn gold" id="tvBtn" type="button">📺 TV Mode — big display</button>
+      <button class="btn" id="heroPlayBtn" type="button">▶ Start the party</button>
+      <button class="btn ghost" id="snowBtn" type="button" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)">❄ Snow: On</button>
+    </div>
+  </div>
+
+  <div class="content">
+  <!-- ============ HOME ============ -->
+  <section class="panel active" id="panel-home">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🎅 Welcome to the party!</h2>
+      <p class="sub">Set up your teams, then pick any game from the menu. Scores carry across all 12 games — the team with the most points at the end wins Christmas. 🏆</p>
+      <div class="grid3" id="homeStats"></div>
+    </div>
+    <div class="card">
+      <h2>👥 Your teams</h2>
+      <p class="sub">Two teams are ready to go — rename them, add players, or add a third team. Every game awards points to the team you pick.</p>
+      <div id="teamList"></div>
+      <div class="form-row">
+        <div><label class="f" for="newTeamName">New team name</label><input type="text" id="newTeamName" placeholder="e.g. Team Mistletoe" maxlength="24"></div>
+        <div><label class="f" for="newTeamPlayers">Players (names, comma separated)</label><input type="text" id="newTeamPlayers" placeholder="e.g. Mum, Dad, Ayesha"></div>
+        <div style="flex:0 0 auto"><button class="btn green" id="addTeamBtn" type="button">+ Add team</button></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="resetScoresBtn" type="button">↺ Reset all scores to 0</button>
+        <button class="btn ghost" id="startFreshBtn" type="button">🧹 Start fresh (clear everything)</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🎮 Pick a game</h2>
+      <p class="sub">Tap any tile — every game opens ready to play, with sample data already filled in so you can try it straight away.</p>
+      <div class="grid3" id="gameTiles"></div>
+    </div>
+    <div class="card">
+      <h2>🖨️ Printable score sheets</h2>
+      <p class="sub">Playing offline with pen and paper? Print a score sheet for the night — it lists every team and a row for each of the 12 games.</p>
+      <div class="btn-row"><button class="btn gold" id="printBtn" type="button">🖨️ Print score sheet</button></div>
+    </div>
+  </section>
+
+  <!-- ============ FEUD ============ -->
+  <section class="panel" id="panel-feud">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🎤 Christmas Friendly Feud</h2>
+      <p class="sub">We asked 100 people a Christmas question — guess the top answers! Tap an answer to reveal it. 3 strikes and the other team can steal.</p>
+      <div class="form-row">
+        <div><label class="f" for="feudRound">Round</label><select id="feudRound"></select></div>
+        <div><label class="f" for="feudTeam">Playing team</label><select id="feudTeam"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="feudNewBtn" type="button">🔀 New round</button></div>
+      </div>
+      <div class="big-q" id="feudQ"></div>
+      <div id="feudAnswers"></div>
+      <div class="btn-row">
+        <button class="btn gold" id="feudRevealAll" type="button">👀 Reveal all</button>
+        <button class="btn ghost" id="feudStrikeBtn" type="button">✖ Strike (<span id="feudStrikes">0</span>/3)</button>
+        <button class="btn green" id="feudBankBtn" type="button">💰 Bank points to team</button>
+      </div>
+      <p style="margin-top:10px;font-size:15px">Round points: <b id="feudRoundPts">0</b> · Banked this round: <b id="feudBanked">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ TRIVIA ============ -->
+  <section class="panel" id="panel-trivia">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🧠 Christmas Trivia</h2>
+      <p class="sub" id="triviaSub"></p>
+      <div class="form-row">
+        <div><label class="f" for="triviaCat">Category</label><select id="triviaCat"></select></div>
+        <div><label class="f" for="triviaTeam">Playing team</label><select id="triviaTeam"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="triviaNewBtn" type="button">🔀 New question</button></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <span class="pill" id="triviaCount"></span>
+        <span class="timer-ring" id="triviaTimer">20</span>
+      </div>
+      <div class="progress" style="margin:8px 0 14px"><i id="triviaBar" style="width:100%"></i></div>
+      <div class="big-q" id="triviaQ"></div>
+      <div id="triviaOpts"></div>
+      <p style="margin-top:8px;font-size:15px" id="triviaFeedback"></p>
+      <p style="font-size:15px">Correct: <b id="triviaCorrect">0</b> · Asked: <b id="triviaAsked">0</b> · Team points from trivia: <b id="triviaPts">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ JEOPARDY ============ -->
+  <section class="panel" id="panel-jeopardy">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>💰 Christmas Jeopardy</h2>
+      <p class="sub">Pick a square, answer the question, win the points. Wrong answer? The other team can buzz in. Tap a square to play it.</p>
+      <div class="form-row" style="margin-bottom:12px">
+        <div><label class="f" for="jeopTeam">Answering team</label><select id="jeopTeam"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="jeopResetBtn" type="button">↺ New board</button></div>
+      </div>
+      <div class="jeop-grid" id="jeopBoard"></div>
+      <div id="jeopPlay" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============ BINGO ============ -->
+  <section class="panel" id="panel-bingo">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🎱 Christmas Bingo</h2>
+      <p class="sub">Print cards or play on screen. The caller draws a word — tap it on your card to mark it. Five in a row (any direction) wins!</p>
+      <div class="form-row">
+        <div><label class="f" for="bingoCards">Cards on screen</label><select id="bingoCards"><option value="1">1 card</option><option value="2" selected>2 cards</option><option value="3">3 cards</option><option value="4">4 cards</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="bingoNewBtn" type="button">🎴 New cards</button></div>
+        <div style="flex:0 0 auto"><button class="btn gold" id="bingoDrawBtn" type="button">🎲 Draw a word</button></div>
+        <div style="flex:0 0 auto"><button class="btn ghost" id="bingoResetBtn" type="button">↺ Reset caller</button></div>
+      </div>
+      <div style="margin-top:14px"><b>Last drawn: </b><span class="caller-ball" id="bingoLast">—</span> <span style="color:var(--muted)" id="bingoDrawnCount"></span></div>
+      <div id="bingoDrawn" style="margin:10px 0"></div>
+      <div class="grid2" id="bingoCardsWrap" style="margin-top:10px"></div>
+      <p style="margin-top:10px;font-size:15px" id="bingoWin"></p>
+    </div>
+  </section>
+
+  <!-- ============ SONG ============ -->
+  <section class="panel" id="panel-song">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🎵 Name That Christmas Song</h2>
+      <p class="sub">A classic Christmas melody plays — all tunes are public-domain carols, played live by your browser. Name it before the music stops! (Sound on 🔊)</p>
+      <div class="form-row">
+        <div><label class="f" for="songTeam">Playing team</label><select id="songTeam"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="songNewBtn" type="button">🔀 New song</button></div>
+      </div>
+      <div style="text-align:center;padding:18px 0 6px">
+        <button class="btn big gold" id="songPlayBtn" type="button">▶ Play the melody</button>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:14px" id="songHint">Tap play — listen carefully, then pick the title below.</p>
+      <div id="songOpts" style="margin-top:14px"></div>
+      <p style="margin-top:10px;font-size:15px" id="songFeedback"></p>
+      <p style="font-size:15px">Correct: <b id="songCorrect">0</b> · Played: <b id="songPlayed">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ CHARADES ============ -->
+  <section class="panel" id="panel-charades">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🎭 Charades &amp; Pictionary</h2>
+      <p class="sub">Draw a card, act it out (no talking!) or draw it on paper — your team has 60 seconds to guess. Correct guess = 10 points to the team.</p>
+      <div class="form-row">
+        <div><label class="f" for="charTeam">Acting team</label><select id="charTeam"></select></div>
+        <div><label class="f" for="charMode">Mode</label><select id="charMode"><option value="act">🎭 Act it out</option><option value="draw">✏️ Draw it (Pictionary)</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="charDrawBtn" type="button">🎴 Draw a card</button></div>
+      </div>
+      <div style="text-align:center;padding:20px 0 8px">
+        <div class="pill gold" id="charCat">—</div>
+        <div style="font-size:40px;font-weight:800;color:var(--red);margin:10px 0" id="charWord">Tap “Draw a card” to start</div>
+        <div class="timer-ring" id="charTimer">60</div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn green" id="charCorrectBtn" type="button">✅ Guessed it! +10</button>
+        <button class="btn ghost" id="charPassBtn" type="button">⏭ Pass</button>
+      </div>
+      <p style="text-align:center;margin-top:10px;font-size:15px">Cards drawn: <b id="charDrawn">0</b> · Guessed: <b id="charGuessed">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ HUNT ============ -->
+  <section class="panel" id="panel-hunt">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🔍 Christmas Scavenger Hunt</h2>
+      <p class="sub">Race around the house! Find each item and tick it off. First team to find them all — or the most when the timer ends — wins 50 points.</p>
+      <div class="form-row">
+        <div><label class="f" for="huntTeam">Hunting team</label><select id="huntTeam"></select></div>
+        <div><label class="f" for="huntMins">Time limit</label><select id="huntMins"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="huntStartBtn" type="button">▶ Start hunt</button></div>
+        <div style="flex:0 0 auto"><button class="btn ghost" id="huntResetBtn" type="button">↺ Reset list</button></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+        <span class="pill" id="huntFound">0 / 24 found</span>
+        <span class="timer-ring" id="huntTimer">10:00</span>
+      </div>
+      <div class="progress" style="margin:8px 0 6px"><i id="huntBar" style="width:0%"></i></div>
+      <div id="huntList"></div>
+      <div class="btn-row"><button class="btn gold" id="huntWinBtn" type="button">🏆 Hunt finished — award 50 points</button></div>
+    </div>
+  </section>
+
+  <!-- ============ EMOJI ============ -->
+  <section class="panel" id="panel-emoji">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>😀 Christmas Emoji Pictionary</h2>
+      <p class="sub">What Christmas thing do these emojis spell? Shout it out — first team to get it wins 10 points.</p>
+      <div class="form-row">
+        <div><label class="f" for="emojiTeam">Guessing team</label><select id="emojiTeam"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="emojiNewBtn" type="button">🔀 New puzzle</button></div>
+      </div>
+      <div class="emoji-big" id="emojiPuzzle">🎄🎅🎁</div>
+      <p style="text-align:center;color:var(--muted)" id="emojiHint"></p>
+      <div style="text-align:center;margin:14px 0"><button class="btn gold" id="emojiRevealBtn" type="button">👀 Reveal answer</button></div>
+      <div class="big-q" style="text-align:center" id="emojiAnswer"></div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn green" id="emojiCorrectBtn" type="button">✅ They got it! +10</button>
+        <button class="btn ghost" id="emojiSkipBtn" type="button">⏭ Skip</button>
+      </div>
+      <p style="text-align:center;margin-top:10px;font-size:15px">Solved: <b id="emojiSolved">0</b> · Shown: <b id="emojiShown">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ ELEPHANT ============ -->
+  <section class="panel" id="panel-elephant">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🐘 White Elephant Gift Exchange</h2>
+      <p class="sub">The classic steal-or-swap game. Add players and their wrapped gifts, draw the playing order, then track every steal. A gift can be stolen at most 3 times — after that it is frozen with its owner.</p>
+      <div class="form-row">
+        <div><label class="f" for="elPlayer">Player name</label><input type="text" id="elPlayer" placeholder="e.g. Grandma" maxlength="24"></div>
+        <div><label class="f" for="elGift">Their gift (keep it secret!)</label><input type="text" id="elGift" placeholder="e.g. Cosy blanket" maxlength="40"></div>
+        <div style="flex:0 0 auto"><button class="btn green" id="elAddBtn" type="button">+ Add player</button></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="elOrderBtn" type="button">🎲 Draw playing order</button>
+        <button class="btn ghost" id="elResetBtn" type="button">↺ Clear game</button>
+      </div>
+      <h3>Playing order</h3>
+      <div id="elOrder"><p style="color:var(--muted)">No players yet — add at least 3 to play.</p></div>
+      <h3>Gifts on the table</h3>
+      <div id="elGifts"></div>
+      <h3>Steal log</h3>
+      <div id="elLog"><p style="color:var(--muted)">Nothing stolen yet. The drama starts soon…</p></div>
+    </div>
+  </section>
+
+  <!-- ============ RATHER ============ -->
+  <section class="panel" id="panel-rather">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🤔 Would You Rather &amp; Most Likely To</h2>
+      <p class="sub">Pure party chaos — no right answers, just great debates. Read the card out loud, let everyone argue, then move on. Perfect between games or over dinner.</p>
+      <div class="tabs" id="ratherTabs">
+        <button class="tab-btn active" data-rt="rather" type="button">Would You Rather…</button>
+        <button class="tab-btn" data-rt="likely" type="button">Most Likely To…</button>
+      </div>
+      <div class="big-q" style="text-align:center;font-size:26px" id="ratherCard">Tap “Next card” to start the fun!</div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn big" id="ratherNextBtn" type="button">🎴 Next card</button>
+      </div>
+      <p style="text-align:center;margin-top:10px;font-size:15px">Cards shown: <b id="ratherShown">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ SCRAMBLE ============ -->
+  <section class="panel" id="panel-scramble">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🔤 Christmas Word Scramble</h2>
+      <p class="sub">Unscramble the Christmas word before the 30-second timer runs out. 10 points for every word you crack.</p>
+      <div class="form-row">
+        <div><label class="f" for="scrTeam">Playing team</label><select id="scrTeam"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="scrNewBtn" type="button">🔀 New word</button></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <span class="pill" id="scrCount"></span>
+        <span class="timer-ring" id="scrTimer">30</span>
+      </div>
+      <div class="progress" style="margin:8px 0 14px"><i id="scrBar" style="width:100%"></i></div>
+      <div class="scramble-letters" id="scrLetters">🎄 🎄 🎄</div>
+      <p style="text-align:center;color:var(--muted);margin-top:8px" id="scrHint"></p>
+      <div class="form-row" style="margin-top:12px">
+        <div><label class="f" for="scrGuess">Your answer</label><input type="text" id="scrGuess" placeholder="Type the word…" autocomplete="off"></div>
+        <div style="flex:0 0 auto"><button class="btn green" id="scrCheckBtn" type="button">✅ Check</button></div>
+      </div>
+      <p style="margin-top:10px;font-size:15px" id="scrFeedback"></p>
+      <p style="font-size:15px">Solved: <b id="scrSolved">0</b> · Attempted: <b id="scrAttempted">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ SCOREBOARD ============ -->
+  <section class="panel" id="panel-scoreboard">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>🏆 Scoreboard &amp; Buzzer</h2>
+      <p class="sub">The live standings for the whole night. Use the buzzer for any question round — first team to buzz gets to answer. Add or take away points by hand whenever you need to.</p>
+      <div id="scoreBoard"></div>
+      <div class="btn-row">
+        <button class="btn" id="sbResetBtn" type="button">↺ Reset all scores to 0</button>
+        <button class="btn gold" id="sbWinnerBtn" type="button">🎉 Announce the winner</button>
+      </div>
+      <p style="margin-top:10px;font-size:18px;font-weight:800;color:var(--pine)" id="sbWinner"></p>
+    </div>
+    <div class="card">
+      <h2>🔔 Buzzer</h2>
+      <p class="sub">Read a question out loud — the fastest team buzzes in. The first buzz locks the others out until you reset. Works with sound on any device.</p>
+      <div class="grid3" id="buzzerWrap"></div>
+      <div class="btn-row" style="justify-content:center;margin-top:14px">
+        <button class="btn big" id="buzzerResetBtn" type="button">↺ Reset buzzer</button>
+      </div>
+      <p style="text-align:center;margin-top:10px;font-size:18px;font-weight:800" id="buzzerMsg">Buzzers ready — fastest finger wins!</p>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="panel" id="panel-settings">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <h2>⚙️ Settings &amp; Backup</h2>
+      <p class="sub">Your game night is saved automatically on this device — close the file and come back, everything is still here.</p>
+      <div class="form-row">
+        <div><label class="f" for="setHost">Party host name</label><input type="text" id="setHost" placeholder="e.g. The Ahmed Family" maxlength="40"></div>
+        <div><label class="f" for="setDate">Party date</label><input type="text" id="setDate" placeholder="e.g. 24 December 2026" maxlength="30"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn green" id="setSaveBtn" type="button">💾 Save settings</button>
+        <button class="btn" id="snowBtn2" type="button">❄ Toggle snowfall</button>
+      </div>
+      <h3>Backup &amp; restore</h3>
+      <p class="sub">Download a backup before the party, or move your game to another device: download the file here, open the app there, and restore it.</p>
+      <div class="btn-row">
+        <button class="btn" id="backupBtn" type="button">⬇ Download backup (JSON)</button>
+        <label class="btn ghost" for="restoreFile" style="cursor:pointer">⬆ Restore from backup</label>
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
+      </div>
+      <h3>Start over</h3>
+      <div class="btn-row">
+        <button class="btn" id="resetScoresBtn2" type="button">↺ Reset all scores to 0</button>
+        <button class="btn ghost" id="startFreshBtn2" type="button">🧹 Start fresh (clear everything)</button>
+      </div>
+      <div class="note" style="margin-top:16px">🔒 <b>Your data stays yours.</b> Everything is saved in this browser on your device — nothing is uploaded anywhere. No account, no password, no internet needed. For personal use only — please do not share, resell or redistribute the file.</div>
+    </div>
+  </section>
+
+  <!-- ============ PRINT SHEET ============ -->
+  <section class="panel print-sheet" id="printPanel">
+    <div style="text-align:center;padding:20px">
+      <h1 style="font-size:26px;color:#1F5C3D">🎄 Christmas Party Games — Score Sheet</h1>
+      <p id="printMeta" style="font-size:15px;margin-top:6px"></p>
+    </div>
+    <table class="scores" id="printTable" style="margin:0 20px;width:calc(100% - 40px)"></table>
+    <p style="text-align:center;margin-top:18px;font-size:13px;color:#6B7280">DesklyTools · Christmas Party Games App · Merry Christmas! 🎄</p>
+  </section>
+  </div>
+</main>
+<button class="btn gold tv-exit" id="tvExitBtn" type="button" style="display:none">✖ Exit TV Mode</button>
+
+<script>
+"use strict";
+/* ================= DATA — all original content, written fresh for DesklyTools ================= */
+var KEY = "deskly_christmas_games_demo_v1";
+var LOGO_DATA = "data:image/jpeg;base64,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";
+document.querySelectorAll("[data-logo]").forEach(function(im){ im.src = LOGO_DATA; });
+
+var TRIVIA = [
+/* Traditions */
+{q:"What do people traditionally kiss under at Christmas?",opts:["Mistletoe","Holly","A wreath","A stocking"],a:0,cat:"Traditions"},
+{q:"Which plant has red berries and spiky green leaves at Christmas?",opts:["Holly","Ivy","Fern","Pine"],a:0,cat:"Traditions"},
+{q:"On which date is Christmas Day?",opts:["25 December","24 December","1 January","6 January"],a:0,cat:"Traditions"},
+{q:"What is traditionally hidden inside a Christmas pudding?",opts:["A silver coin","A ring","A button","A marble"],a:0,cat:"Traditions"},
+{q:"Which country started the tradition of the Christmas tree?",opts:["Germany","France","Italy","Norway"],a:0,cat:"Traditions"},
+{q:"What do children traditionally leave out for Santa on Christmas Eve?",opts:["Milk and cookies","Tea and cake","Bread and cheese","Juice and fruit"],a:0,cat:"Traditions"},
+{q:"What is the name of the Christmas Eve service held at midnight?",opts:["Midnight Mass","Evensong","Matins","Vespers"],a:0,cat:"Traditions"},
+{q:"In the song, how many days of Christmas are there?",opts:["Twelve","Ten","Seven","Twenty-five"],a:0,cat:"Traditions"},
+{q:"What colour is Santa's suit?",opts:["Red and white","Green and gold","Blue and silver","Purple and white"],a:0,cat:"Traditions"},
+{q:"Which flower is known as the Christmas flower?",opts:["Poinsettia","Rose","Tulip","Daisy"],a:0,cat:"Traditions"},
+{q:"What is Boxing Day?",opts:["26 December","25 December","1 January","24 December"],a:0,cat:"Traditions"},
+{q:"What do you traditionally pull at the Christmas dinner table in the UK?",opts:["A cracker","A bonbon","A ribbon","A stocking"],a:0,cat:"Traditions"},
+{q:"Which bird is the traditional centrepiece of a British Christmas dinner?",opts:["Turkey","Chicken","Goose","Duck"],a:0,cat:"Traditions"},
+{q:"What is the first day of Christmas in the Twelve Days song?",opts:["A partridge in a pear tree","Two turtle doves","Three French hens","Five gold rings"],a:0,cat:"Traditions"},
+{q:"Which sweet treat is shaped like a shepherd's staff?",opts:["Candy cane","Gingerbread man","Mince pie","Yule log"],a:0,cat:"Traditions"},
+{q:"What do people hang on the fireplace for Santa to fill?",opts:["Stockings","Gloves","Scarves","Hats"],a:0,cat:"Traditions"},
+{q:"In which month does Advent begin?",opts:["December","November","January","October"],a:0,cat:"Traditions"},
+{q:"How many candles are on a traditional Advent wreath?",opts:["Four","Five","Three","Seven"],a:0,cat:"Traditions"},
+/* Movies & TV */
+{q:"In 'Home Alone', what is the name of the boy left behind?",opts:["Kevin McCallister","Buzz McCallister","Harry Lime","Marv Merchants"],a:0,cat:"Movies & TV"},
+{q:"Which film features a train called the Polar Express?",opts:["The Polar Express","The Christmas Train","Snowpiercer","The North Pole Express"],a:0,cat:"Movies & TV"},
+{q:"In 'Elf', what is the name of the human raised by elves?",opts:["Buddy","Jovie","Walter","Michael"],a:0,cat:"Movies & TV"},
+{q:"Which green grumpy character tries to steal Christmas?",opts:["The Grinch","Scrooge","Jack Frost","The Bumble"],a:0,cat:"Movies & TV"},
+{q:"In 'A Christmas Carol', how many ghosts visit Ebenezer Scrooge?",opts:["Three","Four","Two","Five"],a:0,cat:"Movies & TV"},
+{q:"Which reindeer guides Santa's sleigh in the 1964 TV special?",opts:["Rudolph","Comet","Blitzen","Dasher"],a:0,cat:"Movies & TV"},
+{q:"In 'Love Actually', which airport scene opens the film?",opts:["Heathrow","Gatwick","JFK","Charles de Gaulle"],a:0,cat:"Movies & TV"},
+{q:"What is the name of the snowman in 'Frozen'?",opts:["Olaf","Sven","Kristoff","Hans"],a:0,cat:"Movies & TV"},
+{q:"In 'The Nightmare Before Christmas', who is the Pumpkin King?",opts:["Jack Skellington","Oogie Boogie","Dr Finkelstein","Santa Claus"],a:0,cat:"Movies & TV"},
+{q:"Which film is set in the town of Bedford Falls?",opts:["It's a Wonderful Life","Miracle on 34th Street","White Christmas","The Holiday"],a:0,cat:"Movies & TV"},
+{q:"In 'Die Hard', the Christmas party takes place in which building?",opts:["Nakatomi Plaza","Empire State Building","Trump Tower","The Plaza Hotel"],a:0,cat:"Movies & TV"},
+{q:"Which actor played the Grinch in the 2000 live-action film?",opts:["Jim Carrey","Mike Myers","Robin Williams","Steve Martin"],a:0,cat:"Movies & TV"},
+{q:"In 'Home Alone 2', Kevin gets lost in which city?",opts:["New York","Chicago","Los Angeles","Paris"],a:0,cat:"Movies & TV"},
+{q:"What is the name of the department store Santa in 'Miracle on 34th Street'?",opts:["Macy's","Harrods","Selfridges","Bloomingdale's"],a:0,cat:"Movies & TV"},
+{q:"In 'Elf', Buddy's favourite food groups include candy, candy canes, candy corn and…?",opts:["Syrup","Chocolate","Marshmallows","Popcorn"],a:0,cat:"Movies & TV"},
+{q:"Which Christmas film features the song 'All I Want for Christmas Is You' most famously?",opts:["Love Actually","The Holiday","Elf","Home Alone"],a:0,cat:"Movies & TV"},
+{q:"In 'A Christmas Carol', what is Scrooge's first name?",opts:["Ebenezer","Ezekiel","Edmund","Elias"],a:0,cat:"Movies & TV"},
+{q:"Which animated film follows a boy who doesn't believe in Santa and boards a magic train?",opts:["The Polar Express","Arthur Christmas","Klaus","Rise of the Guardians"],a:0,cat:"Movies & TV"},
+/* Music */
+{q:"Which Christmas song begins 'Jingle bells, jingle bells, jingle all the way'?",opts:["Jingle Bells","Deck the Halls","Silent Night","We Wish You a Merry Christmas"],a:0,cat:"Music"},
+{q:"'All I Want for Christmas Is You' is sung by whom?",opts:["Mariah Carey","Whitney Houston","Celine Dion","Adele"],a:0,cat:"Music"},
+{q:"Which carol was first performed in Austria in 1818?",opts:["Silent Night","O Holy Night","Hark! The Herald Angels Sing","O Come, All Ye Faithful"],a:0,cat:"Music"},
+{q:"In 'The Twelve Days of Christmas', what is given on the fifth day?",opts:["Five gold rings","Five turtle doves","Five swans","Five geese"],a:0,cat:"Music"},
+{q:"Which band released 'Last Christmas' in 1984?",opts:["Wham!","ABBA","Queen","The Beatles"],a:0,cat:"Music"},
+{q:"'Rockin' Around the Christmas Tree' was made famous by whom?",opts:["Brenda Lee","Dolly Parton","Patsy Cline","Connie Francis"],a:0,cat:"Music"},
+{q:"Which song asks 'Do They Know It's Christmas?'",opts:["Band Aid","Live Aid","USA for Africa","The Christmas Choir"],a:0,cat:"Music"},
+{q:"'Feliz Navidad' means what in English?",opts:["Merry Christmas","Happy New Year","Peace on Earth","Joy to the World"],a:0,cat:"Music"},
+{q:"Which Christmas song features the line 'Chestnuts roasting on an open fire'?",opts:["The Christmas Song","White Christmas","Let It Snow","Winter Wonderland"],a:0,cat:"Music"},
+{q:"Who sang the original 'White Christmas'?",opts:["Bing Crosby","Frank Sinatra","Elvis Presley","Nat King Cole"],a:0,cat:"Music"},
+{q:"'Let It Snow! Let It Snow! Let It Snow!' was written during a heatwave in which US city?",opts:["Los Angeles","New York","Miami","Phoenix"],a:0,cat:"Music"},
+{q:"Which carol tells of a king who went out on the feast of Stephen?",opts:["Good King Wenceslas","The Holly and the Ivy","God Rest Ye Merry Gentlemen","Away in a Manger"],a:0,cat:"Music"},
+{q:"'Driving Home for Christmas' is by which singer?",opts:["Chris Rea","Elton John","Phil Collins","George Michael"],a:0,cat:"Music"},
+{q:"In 'Rudolph the Red-Nosed Reindeer', what is special about Rudolph's nose?",opts:["It glows red","It is very long","It is covered in snow","It changes colour"],a:0,cat:"Music"},
+{q:"Which Christmas number one in the UK (1984) was by Band Aid?",opts:["Do They Know It's Christmas?","Last Christmas","Merry Christmas Everyone","Fairytale of New York"],a:0,cat:"Music"},
+{q:"'Fairytale of New York' is by The Pogues and which singer?",opts:["Kirsty MacColl","Shane MacGowan's wife","Sinéad O'Connor","Annie Lennox"],a:0,cat:"Music"},
+{q:"Which song's chorus goes 'Fa la la la la, la la la la'?",opts:["Deck the Halls","Jingle Bells","Hark! The Herald Angels Sing","O Christmas Tree"],a:0,cat:"Music"},
+{q:"'Santa Claus Is Coming to Town' warns children that Santa knows when you are…?",opts:["Sleeping and awake","Naughty and nice","Good and bad","Happy and sad"],a:0,cat:"Music"},
+/* Food & Drink */
+{q:"What is the main ingredient of a mince pie filling?",opts:["Dried fruit","Mince meat","Chocolate","Custard"],a:0,cat:"Food & Drink"},
+{q:"Which drink is made from milk, eggs, sugar and spice at Christmas?",opts:["Eggnog","Mulled wine","Hot chocolate","Cider"],a:0,cat:"Food & Drink"},
+{q:"What is a Yule log made of?",opts:["Chocolate sponge cake","Fruit cake","Gingerbread","Shortbread"],a:0,cat:"Food & Drink"},
+{q:"Which spiced wine is served warm at Christmas markets?",opts:["Mulled wine","Sangria","Port","Sherry"],a:0,cat:"Food & Drink"},
+{q:"What vegetable is famously hard to cook and loved or hated at Christmas dinner?",opts:["Brussels sprouts","Carrots","Parsnips","Cabbage"],a:0,cat:"Food & Drink"},
+{q:"Which nut is roasted and sold at Christmas markets?",opts:["Chestnut","Walnut","Cashew","Pistachio"],a:0,cat:"Food & Drink"},
+{q:"What is traditionally poured over a Christmas pudding and set alight?",opts:["Brandy","Whisky","Rum","Vodka"],a:0,cat:"Food & Drink"},
+{q:"Which biscuit house is built and decorated at Christmas?",opts:["Gingerbread house","Shortbread cottage","Biscuit barn","Cookie cabin"],a:0,cat:"Food & Drink"},
+{q:"What is the traditional Christmas cake in Italy called?",opts:["Panettone","Stollen","Bûche de Noël","Christstollen"],a:0,cat:"Food & Drink"},
+{q:"Which fruit is put in the toe of a stocking in the old tradition?",opts:["An orange","An apple","A lemon","A pear"],a:0,cat:"Food & Drink"},
+{q:"What sauce is served with Christmas pudding?",opts:["Brandy butter","Custard","Chocolate sauce","Caramel"],a:0,cat:"Food & Drink"},
+{q:"Which Christmas sweet is made of spun sugar and shaped like a tree?",opts:["Candy floss tree","Rock candy","Sugar plum","Marzipan star"],a:0,cat:"Food & Drink"},
+{q:"What is stollen?",opts:["A German fruit bread","A French pastry","A Dutch biscuit","A Swedish cake"],a:0,cat:"Food & Drink"},
+{q:"Which drink do carol singers traditionally get offered?",opts:["Mulled wine","Lemonade","Iced tea","Milk"],a:0,cat:"Food & Drink"},
+{q:"What is the name of the spiced Christmas biscuit from the Netherlands and Belgium?",opts:["Speculoos","Shortbread","Digestive","Aniseed ring"],a:0,cat:"Food & Drink"},
+{q:"Which Christmas dinner item is traditionally stuffed with sage and onion?",opts:["The turkey","The ham","The goose","The beef"],a:0,cat:"Food & Drink"},
+{q:"What colour are the berries on a traditional Christmas cake decoration?",opts:["Red","Blue","Purple","Black"],a:0,cat:"Food & Drink"},
+{q:"Which Christmas treat is a chocolate shaped like a coin?",opts:["Chocolate money","Gold bar","Cocoa coin","Chocolate star"],a:0,cat:"Food & Drink"},
+/* History & Around the World */
+{q:"In which city was Jesus born, according to the Christmas story?",opts:["Bethlehem","Nazareth","Jerusalem","Jericho"],a:0,cat:"History & World"},
+{q:"Which country gives the Christmas tree in London's Trafalgar Square every year?",opts:["Norway","Sweden","Finland","Denmark"],a:0,cat:"History & World"},
+{q:"What is Santa called in France?",opts:["Père Noël","Babbo Natale","Weihnachtsmann","Sinterklaas"],a:0,cat:"History & World"},
+{q:"In Japan, what fast-food meal has become a Christmas tradition?",opts:["KFC fried chicken","McDonald's burgers","Sushi platter","Ramen"],a:0,cat:"History & World"},
+{q:"Which saint is Santa Claus based on?",opts:["Saint Nicholas","Saint Patrick","Saint George","Saint Francis"],a:0,cat:"History & World"},
+{q:"In which country is Christmas celebrated on 7 January?",opts:["Russia","Greece","Spain","Portugal"],a:0,cat:"History & World"},
+{q:"What is the name of the gift-bringer in the Netherlands?",opts:["Sinterklaas","Father Christmas","Kris Kringle","Joulupukki"],a:0,cat:"History & World"},
+{q:"Which country started the tradition of sending Christmas cards?",opts:["England","USA","Germany","Canada"],a:0,cat:"History & World"},
+{q:"In Australia, Christmas falls in which season?",opts:["Summer","Winter","Autumn","Spring"],a:0,cat:"History & World"},
+{q:"What does 'Noel' mean?",opts:["Christmas","New Year","Peace","Star"],a:0,cat:"History & World"},
+{q:"Which US president first put a Christmas tree in the White House?",opts:["Franklin Pierce","Abraham Lincoln","George Washington","Theodore Roosevelt"],a:0,cat:"History & World"},
+{q:"In which year was the first Christmas card sent?",opts:["1843","1901","1820","1776"],a:0,cat:"History & World"},
+{q:"What is the traditional Christmas Eve meal in Poland called?",opts:["Wigilia","Julebord","Nochebuena","Réveillon"],a:0,cat:"History & World"},
+{q:"Which country is home to Santa's official village, Rovaniemi?",opts:["Finland","Norway","Sweden","Iceland"],a:0,cat:"History & World"},
+{q:"In Mexico, the Christmas season ends with which celebration?",opts:["Three Kings Day (Epiphany)","Candlemas","Boxing Day","St Lucia's Day"],a:0,cat:"History & World"},
+{q:"What is the name of the Christmas witch in Italy who brings gifts on 6 January?",opts:["La Befana","Befana's Sister","Mother Christmas","The Snow Queen"],a:0,cat:"History & World"},
+{q:"Which ocean does Santa cross to reach the UK from the North Pole?",opts:["The Arctic Ocean","The Atlantic Ocean","The Pacific Ocean","The Indian Ocean"],a:0,cat:"History & World"},
+{q:"In which century did Christmas trees first appear in homes?",opts:["16th century","12th century","19th century","20th century"],a:0,cat:"History & World"},
+/* Santa & Reindeer */
+{q:"How many reindeer pull Santa's sleigh (not counting Rudolph)?",opts:["Eight","Seven","Nine","Six"],a:0,cat:"Santa & Reindeer"},
+{q:"Which reindeer is named after a fast-moving weather event?",opts:["Blitzen","Dasher","Comet","Cupid"],a:0,cat:"Santa & Reindeer"},
+{q:"What is the name of Santa's wife?",opts:["Mrs Claus","Mary Claus","Holly Claus","Noelle Claus"],a:0,cat:"Santa & Reindeer"},
+{q:"Where does Santa live, according to tradition?",opts:["The North Pole","Lapland village","Greenland","Alaska"],a:0,cat:"Santa & Reindeer"},
+{q:"How does Santa enter houses without a chimney?",opts:["With a magic key","Through the window","Down the drainpipe","He waits outside"],a:0,cat:"Santa & Reindeer"},
+{q:"Which reindeer's name means 'thunder' in German?",opts:["Donner","Dancer","Prancer","Vixen"],a:0,cat:"Santa & Reindeer"},
+{q:"What do Santa's helpers make in his workshop?",opts:["Toys","Cookies","Snow globes","Wrapping paper"],a:0,cat:"Santa & Reindeer"},
+{q:"What colour are Santa's boots?",opts:["Black","Brown","Red","White"],a:0,cat:"Santa & Reindeer"},
+{q:"Which reindeer is known for dancing?",opts:["Dancer","Prancer","Vixen","Comet"],a:0,cat:"Santa & Reindeer"},
+{q:"What do children leave for the reindeer on Christmas Eve?",opts:["Carrots","Hay","Apples","Sugar cubes"],a:0,cat:"Santa & Reindeer"},
+{q:"What is the name of Santa's list that decides who gets presents?",opts:["The Naughty and Nice List","The Good Book","The Gift Register","The Wish List"],a:0,cat:"Santa & Reindeer"},
+{q:"Which reindeer's name is also a word for a female fox?",opts:["Vixen","Dasher","Cupid","Blitzen"],a:0,cat:"Santa & Reindeer"},
+{q:"How many nights does Santa work each year?",opts:["One","Two","Twelve","Seven"],a:0,cat:"Santa & Reindeer"},
+{q:"What does Santa say when he laughs?",opts:["Ho ho ho!","Ha ha ha!","He he he!","Merry Christmas!"],a:0,cat:"Santa & Reindeer"},
+{q:"Which animal pulls Santa's sleigh in some Australian Christmas cards?",opts:["Kangaroos","Koalas","Emus","Wombats"],a:0,cat:"Santa & Reindeer"},
+{q:"What is Rudolph's father's name in the classic story?",opts:["Donner","Blitzen","Dasher","Comet"],a:0,cat:"Santa & Reindeer"},
+{q:"What do Santa's elves wear on their feet?",opts:["Pointy shoes with bells","Red boots","Slippers","Snow shoes"],a:0,cat:"Santa & Reindeer"},
+{q:"Which reindeer leads the team on foggy nights?",opts:["Rudolph","Dasher","Comet","Vixen"],a:0,cat:"Santa & Reindeer"}
+];
+
+var FEUD = [
+{q:"Name something people hang on a Christmas tree",answers:[["Baubles / ornaments",42],["Tinsel",24],["Lights",18],["Candy canes",8],["Star on top",5],["Angel",3]]},
+{q:"Name a Christmas dinner food",answers:[["Turkey",45],["Brussels sprouts",16],["Roast potatoes",14],["Christmas pudding",10],["Cranberry sauce",9],["Stuffing",6]]},
+{q:"Name something Santa says or does",answers:[["Ho ho ho",38],["Goes down the chimney",22],["Eats cookies",15],["Checks his list",12],["Rides his sleigh",8],["Leaves presents",5]]},
+{q:"Name a reindeer",answers:[["Rudolph",48],["Dasher",14],["Blitzen",11],["Comet",9],["Donner",9],["Dancer",9]]},
+{q:"Name a Christmas song",answers:[["Jingle Bells",36],["All I Want for Christmas Is You",20],["Last Christmas",14],["Silent Night",12],["Deck the Halls",10],["White Christmas",8]]},
+{q:"Name something you find in a Christmas cracker",answers:[["A paper crown",34],["A joke",28],["A small toy / gift",18],["A snap / bang",10],["A motto",6],["A tiny puzzle",4]]},
+{q:"Name a Christmas movie",answers:[["Home Alone",40],["Elf",22],["The Grinch",14],["Love Actually",10],["It's a Wonderful Life",8],["The Polar Express",6]]},
+{q:"Name something people do on Christmas Day",answers:[["Open presents",44],["Eat a big dinner",24],["Watch TV / films",14],["Play games",8],["Go for a walk",6],["Call family",4]]},
+{q:"Name a gift you might find in a stocking",answers:[["Chocolate / sweets",38],["An orange",18],["Small toys",16],["Socks",12],["A book",9],["Bath treats",7]]},
+{q:"Name something that is red at Christmas",answers:[["Santa's suit",40],["Holly berries",20],["Candy canes",14],["Poinsettias",10],["Ribbon / bows",9],["Crackers",7]]}
+];
+
+var JEOPARDY = [
+{cat:"🎄 Traditions",qs:[
+ {q:"What do people kiss under at Christmas?",a:"Mistletoe"},
+ {q:"Which country started the Christmas tree tradition?",a:"Germany"},
+ {q:"What is hidden inside a Christmas pudding for luck?",a:"A silver coin"},
+ {q:"Which flower is the Christmas flower?",a:"Poinsettia"},
+ {q:"What is the 26th of December called in the UK?",a:"Boxing Day"}]},
+{cat:"🎬 Movies",qs:[
+ {q:"Who is the boy left home alone in 'Home Alone'?",a:"Kevin McCallister"},
+ {q:"Who plays Buddy in 'Elf'?",a:"Will Ferrell"},
+ {q:"How many ghosts visit Scrooge in 'A Christmas Carol'?",a:"Three"},
+ {q:"Which green character tries to steal Christmas?",a:"The Grinch"},
+ {q:"In 'The Polar Express', what does the boy receive as the first gift of Christmas?",a:"A silver bell"}]},
+{cat:"🎵 Music",qs:[
+ {q:"Who sang 'All I Want for Christmas Is You'?",a:"Mariah Carey"},
+ {q:"Which band released 'Last Christmas'?",a:"Wham!"},
+ {q:"In 'The Twelve Days of Christmas', what comes on the fifth day?",a:"Five gold rings"},
+ {q:"Which carol was first sung in Austria in 1818?",a:"Silent Night"},
+ {q:"What does 'Feliz Navidad' mean?",a:"Merry Christmas"}]},
+{cat:"🍽️ Food",qs:[
+ {q:"What drink is made with milk, eggs and spice?",a:"Eggnog"},
+ {q:"What is a Yule log made of?",a:"Chocolate sponge cake"},
+ {q:"Which spiced wine is served warm at Christmas markets?",a:"Mulled wine"},
+ {q:"What is the Italian Christmas cake called?",a:"Panettone"},
+ {q:"Which vegetable is famously argued over at Christmas dinner?",a:"Brussels sprouts"}]},
+{cat:"🦌 Santa",qs:[
+ {q:"How many reindeer pull the sleigh without Rudolph?",a:"Eight"},
+ {q:"Which reindeer has the glowing red nose?",a:"Rudolph"},
+ {q:"Where does Santa live?",a:"The North Pole"},
+ {q:"Who is Santa based on?",a:"Saint Nicholas"},
+ {q:"What do children leave out for the reindeer?",a:"Carrots"}]}
+];
+var JEOP_VALUES = [100,200,300,400,500];
+
+var BINGO_WORDS = ["Santa","Reindeer","Snowman","Mistletoe","Stocking","Candy Cane","Gingerbread","Christmas Tree","Star","Angel","Snowflake","Sleigh","Elf","Wreath","Poinsettia","Cracker","Turkey","Pudding","Carols","Bells","Presents","Fireplace","Frosty","Holly","Tinsel","Bauble","North Pole","Chimney","Rudolph","Scrooge","Mince Pie","Eggnog","Nativity","Star Topper","Fairy Lights","Hot Chocolate","Ice Skates","Ski Lodge","Snowball","Gift Wrap","Ribbon","Snow Globe","Advent","Jingle Bells","Silent Night","Chestnuts","Brussels Sprouts","Mulled Wine","Toy Workshop","Candy Cane Lane","Snow Angel","Christmas Card","Holiday Lights","Winter Wonderland","Santa's Hat","Reindeer Food","Merry Christmas","Boxing Day","New Year's Eve","Cinnamon","Ornament","Fireplace Stocking","Christmas Eve","December 25"];
+
+var SONGS = [
+ {title:"Jingle Bells",year:"1857",notes:[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,2]],hint:"Sleigh bells ring, are you listening?"},
+ {title:"Deck the Halls",year:"Traditional",notes:[[67,1],[69,1],[67,1],[65,1],[64,1],[62,1],[64,1],[65,1],[67,1],[64,1],[64,1],[67,1]],hint:"Fa la la la la, la la la la!"},
+ {title:"We Wish You a Merry Christmas",year:"Traditional",notes:[[67,1],[72,1],[71,1],[69,1],[67,1],[69,1],[71,1],[67,1],[69,1],[67,1],[64,1],[64,1]],hint:"…and a Happy New Year!"},
+ {title:"Silent Night",year:"1818",notes:[[67,1],[69,1],[67,0.5],[64,1.5],[67,1],[69,1],[67,0.5],[64,1.5],[71,2],[71,1],[67,2]],hint:"All is calm, all is bright."},
+ {title:"O Christmas Tree",year:"Traditional",notes:[[60,1],[64,1],[67,1],[69,1],[67,1],[64,1],[60,1],[62,1],[64,1],[67,1],[69,1],[67,1]],hint:"How lovely are thy branches!"},
+ {title:"Up on the Housetop",year:"1864",notes:[[60,1],[60,1],[64,1],[64,1],[67,1],[64,1],[60,1],[62,1],[64,1],[64,1],[62,1],[60,1]],hint:"Reindeer pause, out jumps good old Santa Claus."},
+ {title:"Jolly Old Saint Nicholas",year:"Traditional",notes:[[64,1],[64,1],[67,1],[67,1],[69,1],[67,1],[64,1],[62,1],[60,1],[62,1],[64,1],[64,1]],hint:"Lean your ear this way!"},
+ {title:"Away in a Manger",year:"1887",notes:[[60,1],[64,1],[67,1],[69,1],[67,1],[64,1],[62,1],[64,1],[60,1],[64,1],[67,1],[64,1]],hint:"No crib for a bed, the little Lord Jesus."}
+];
+var SONG_WRONG_TITLES = ["Rudolph the Red-Nosed Reindeer","White Christmas","Let It Snow","Rockin' Around the Christmas Tree","Last Christmas","The Christmas Song","Frosty the Snowman","Winter Wonderland"];
+
+var CHARADES = [
+ {w:"Building a snowman",c:"Activity",d:"Easy"},{w:"Wrapping a present",c:"Activity",d:"Easy"},
+ {w:"Rudolph the Red-Nosed Reindeer",c:"Character",d:"Easy"},{w:"Santa stuck in a chimney",c:"Activity",d:"Medium"},
+ {w:"Sleigh ride",c:"Activity",d:"Easy"},{w:"Decorating the Christmas tree",c:"Activity",d:"Easy"},
+ {w:"The Grinch stealing presents",c:"Character",d:"Medium"},{w:"Ice skating",c:"Activity",d:"Easy"},
+ {w:"Singing carols door to door",c:"Activity",d:"Medium"},{w:"A snowball fight",c:"Activity",d:"Easy"},
+ {w:"Ebenezer Scrooge counting money",c:"Character",d:"Medium"},{w:"An elf making toys",c:"Character",d:"Easy"},
+ {w:"Reindeer flying",c:"Animal",d:"Easy"},{w:"Lighting the Christmas lights",c:"Activity",d:"Easy"},
+ {w:"A gingerbread man running away",c:"Food",d:"Medium"},{w:"Roasting chestnuts",c:"Activity",d:"Medium"},
+ {w:"Frosty the Snowman melting",c:"Character",d:"Medium"},{w:"Opening a stocking",c:"Activity",d:"Easy"},
+ {w:"A penguin sliding on ice",c:"Animal",d:"Easy"},{w:"Skiing down a mountain",c:"Activity",d:"Easy"},
+ {w:"Mrs Claus baking cookies",c:"Character",d:"Medium"},{w:"A Christmas cracker bang",c:"Object",d:"Medium"},
+ {w:"Hanging mistletoe",c:"Activity",d:"Medium"},{w:"A nutcracker soldier",c:"Character",d:"Medium"},
+ {w:"Carrying a huge Christmas tree",c:"Activity",d:"Medium"},{w:"A snowflake falling",c:"Nature",d:"Easy"},
+ {w:"Making a snow angel",c:"Activity",d:"Easy"},{w:"A reindeer with a red nose glowing",c:"Animal",d:"Medium"},
+ {w:"Drinking hot chocolate",c:"Activity",d:"Easy"},{w:"A present under the tree",c:"Object",d:"Easy"},
+ {w:"Santa's sleigh taking off",c:"Activity",d:"Hard"},{w:"A choir of angels singing",c:"Activity",d:"Hard"},
+ {w:"Tangled fairy lights",c:"Object",d:"Medium"},{w:"A turkey in the oven",c:"Food",d:"Medium"},
+ {w:"Building a gingerbread house",c:"Activity",d:"Medium"},{w:"A polar bear in the snow",c:"Animal",d:"Medium"},
+ {w:"Knitting a Christmas jumper",c:"Activity",d:"Hard"},{w:"A snow globe shaking",c:"Object",d:"Medium"},
+ {w:"Santa checking his list twice",c:"Activity",d:"Medium"},{w:"A star on top of the tree",c:"Object",d:"Easy"},
+ {w:"Sledging down a hill",c:"Activity",d:"Easy"},{w:"A candy cane",c:"Food",d:"Easy"},
+ {w:"An elf on a shelf hiding",c:"Character",d:"Medium"},{w:"The North Pole",c:"Place",d:"Hard"},
+ {w:"A fireplace with stockings",c:"Place",d:"Medium"},{w:"Wrapping paper everywhere",c:"Object",d:"Medium"},
+ {w:"A Christmas parade",c:"Activity",d:"Hard"},{w:"Making Christmas cards",c:"Activity",d:"Medium"},
+ {w:"A snowstorm",c:"Nature",d:"Easy"},{w:"A reindeer eating a carrot",c:"Animal",d:"Medium"},
+ {w:"Santa's workshop",c:"Place",d:"Hard"},{w:"A mince pie",c:"Food",d:"Easy"},
+ {w:"The Three Wise Men",c:"Character",d:"Hard"},{w:"A Christmas angel",c:"Character",d:"Easy"},
+ {w:"Tinsel everywhere",c:"Object",d:"Easy"},{w:"A stocking full of sweets",c:"Object",d:"Easy"},
+ {w:"A family Christmas photo",c:"Activity",d:"Hard"},{w:"A snowman with a carrot nose",c:"Character",d:"Easy"}
+];
+
+var HUNT_ITEMS = [
+ {t:"Something red",h:"Anything — a bauble, a bow, a book"},
+ {t:"A candy cane",h:"Real or pictured"},
+ {t:"Something that jingles",h:"A bell, keys, a bracelet"},
+ {t:"A Christmas card",h:"This year's or an old one"},
+ {t:"Something that smells like Christmas",h:"Cinnamon, pine, orange"},
+ {t:"A photo of a snowman",h:"In a book, on a card, anywhere"},
+ {t:"Something gold",h:"Ribbon, a coin, jewellery"},
+ {t:"A sock (not a stocking!)",h:"One sock, any colour"},
+ {t:"Something with a star on it",h:"A decoration, a card, a jumper"},
+ {t:"A candle",h:"Lit or unlit — be safe!"},
+ {t:"Something soft and warm",h:"A blanket, a scarf, a jumper"},
+ {t:"A Christmas song title written down",h:"Write it on paper"},
+ {t:"Something that lights up",h:"Fairy lights, a torch, a phone"},
+ {t:"A pine cone",h:"Real or a picture of one"},
+ {t:"Something green",h:"A plant, a bauble, a book"},
+ {t:"A chocolate",h:"One piece — you may eat it after!"},
+ {t:"Something round",h:"A bauble, a ball, a plate"},
+ {t:"A gift tag",h:"Blank or used"},
+ {t:"Something with Santa on it",h:"A card, a mug, wrapping paper"},
+ {t:"A pair of gloves or mittens",h:"Any pair"},
+ {t:"Something that makes music",h:"A music box, a phone, a toy"},
+ {t:"A snowflake",h:"Real, paper, or pictured"},
+ {t:"Something you can wrap a present with",h:"Paper, a bag, a box"},
+ {t:"The oldest Christmas decoration in the house",h:"Ask the host to judge!"}
+];
+
+var EMOJI = [
+ {e:"🎅🎄🎁",a:"Santa Claus",h:"He comes down the chimney"},
+ {e:"⛄❄️🥕",a:"Snowman",h:"Frosty wears a hat"},
+ {e:"🦌🔴👃",a:"Rudolph the Red-Nosed Reindeer",h:"His nose lights the way"},
+ {e:"🎄⭐✨",a:"Christmas tree star",h:"It goes right on top"},
+ {e:"🔔🔔🔔",a:"Jingle Bells",h:"A famous sleigh song"},
+ {e:"🍪🥛🎅",a:"Milk and cookies for Santa",h:"Left out on Christmas Eve"},
+ {e:"🎁🎄🧦",a:"Stocking",h:"Hung by the chimney"},
+ {e:"🦌🛷🎅",a:"Santa's sleigh",h:"Pulled by reindeer"},
+ {e:"⛄🎩❄️",a:"Frosty the Snowman",h:"He melts in the sun"},
+ {e:"🎄🕯️🙏",a:"Silent Night",h:"All is calm, all is bright"},
+ {e:"🍬🌿🎄",a:"Candy cane",h:"Shaped like a shepherd's staff"},
+ {e:"👼🎄🎶",a:"Angel",h:"It tops the tree in many homes"},
+ {e:"❄️⛄🏂",a:"Snow day",h:"School is closed!"},
+ {e:"🎅📋✅",a:"Naughty or Nice List",h:"Santa checks it twice"},
+ {e:"🍗🎄🍽️",a:"Christmas dinner",h:"Turkey, sprouts and all the trimmings"},
+ {e:"🎄🎁🎉",a:"Christmas morning",h:"The best morning of the year"},
+ {e:"🧝🎁🔨",a:"Santa's elf",h:"He makes the toys"},
+ {e:"🌟👶🎄",a:"The Nativity",h:"The Christmas story"},
+ {e:"☃️🧣🧤",a:"Winter clothes",h:"Scarf and gloves weather"},
+ {e:"🎄💡🌟",a:"Fairy lights",h:"They twinkle on the tree"},
+ {e:"🍫🎄🎅",a:"Advent calendar",h:"One chocolate a day in December"},
+ {e:"🦌🎄🎅",a:"Reindeer",h:"Dasher, Dancer, Prancer and friends"},
+ {e:"🎅🏠🎁",a:"Santa's workshop",h:"At the North Pole"},
+ {e:"❄️🎄⛸️",a:"Ice skating",h:"On a frozen pond or rink"},
+ {e:"🎄🔥🧦",a:"Fireplace",h:"Stockings hang here"},
+ {e:"🎶🎄🎤",a:"Carol singers",h:"Singing door to door"},
+ {e:"🎄🎁👨‍👩‍👧‍👦",a:"Family Christmas",h:"Everyone together"},
+ {e:"🍪🏠🎄",a:"Gingerbread house",h:"Made of biscuits and icing"},
+ {e:"🎄📦🎀",a:"Wrapped present",h:"Under the tree"},
+ {e:"🌨️❄️☃️",a:"Snowfall",h:"White Christmas weather"}
+];
+
+var RATHER = [
+ "Would you rather have a snowball fight every day in December or eat mince pies every day in December?",
+ "Would you rather be Santa for one night or an elf for a whole year?",
+ "Would you rather open all your presents on Christmas Eve or wait until New Year's Day?",
+ "Would you rather have a white Christmas every year or a sunny Christmas every year?",
+ "Would you rather ride in Santa's sleigh or drive a reindeer-drawn carriage?",
+ "Would you rather only eat Brussels sprouts for Christmas dinner or only eat Christmas pudding?",
+ "Would you rather hear 'Jingle Bells' on repeat for 24 hours or hear 'Last Christmas' on repeat for 24 hours?",
+ "Would you rather be stuck in a snowstorm or stuck in a shopping queue on Christmas Eve?",
+ "Would you rather wrap presents for 100 people or cook Christmas dinner for 100 people?",
+ "Would you rather have a Christmas tree that talks or a snowman that walks?",
+ "Would you rather find a puppy under the tree or a mountain of chocolate?",
+ "Would you rather spend Christmas at the North Pole or on a beach in Australia?",
+ "Would you rather be the star on top of the tree or the angel on top of the tree?",
+ "Would you rather have to sing every sentence you say on Christmas Day or dance everywhere you go?",
+ "Would you rather build the world's biggest snowman or the world's biggest gingerbread house?",
+ "Would you rather get socks every Christmas forever or never get any presents at all?",
+ "Would you rather be able to fly like a reindeer or glow like Rudolph's nose?",
+ "Would you rather have Christmas every month or one giant Christmas once a year?",
+ "Would you rather decorate the tree in July or take it down in March?",
+ "Would you rather eat dinner with the Grinch or go carol singing with Scrooge?",
+ "Would you rather have a real talking snowman or a real flying reindeer as a pet?",
+ "Would you rather wear a Christmas jumper every day of the year or a Santa hat every day of the year?",
+ "Would you rather have snow that never melts or a Christmas tree that never drops its needles?",
+ "Would you rather open one giant present or 100 tiny presents?",
+ "Would you rather be Santa's head elf or Mrs Claus's head baker?",
+ "Would you rather have to buy a present for everyone in the world or receive a present from everyone in the world?",
+ "Would you rather spend Christmas morning in a blanket fort or in a snow fort?",
+ "Would you rather have a Christmas where it rains chocolate or snows marshmallows?",
+ "Would you rather sing carols in front of 1,000 people or act out charades in front of 1,000 people?",
+ "Would you rather have a pet penguin or a pet polar bear for Christmas?",
+ "Would you rather eat a whole Christmas cake in one sitting or a whole turkey in one sitting?",
+ "Would you rather have fairy lights that change colour with your mood or a tree that plays music?",
+ "Would you rather be stuck in a lift with Santa or stuck in a snowdrift with a snowman?",
+ "Would you rather have Christmas dinner cooked by a chef or by your grandma?",
+ "Would you rather wake up on Christmas morning as a child again or as Santa himself?",
+ "Would you rather give the perfect present every time or receive the perfect present every time?",
+ "Would you rather have a Christmas party with 100 strangers or a quiet Christmas alone with one friend?",
+ "Would you rather be able to speak to reindeer or speak to snowmen?",
+ "Would you rather have your Christmas tree decorated by elves or by your whole family?",
+ "Would you rather have a magical snow globe that shows the future or a magical stocking that never empties?"
+];
+var LIKELY = [
+ "Most likely to eat all the mince pies before Christmas Day…",
+ "Most likely to fall asleep during the Christmas film…",
+ "Most likely to buy their own present and pretend it was from Santa…",
+ "Most likely to win the Christmas quiz…",
+ "Most likely to burn the Christmas dinner…",
+ "Most likely to be first up on Christmas morning…",
+ "Most likely to wrap a present so badly it falls apart…",
+ "Most likely to sing the loudest at carol singing…",
+ "Most likely to eat the chocolate off the tree before Christmas…",
+ "Most likely to forget to buy a present for someone…",
+ "Most likely to wear the silliest Christmas jumper…",
+ "Most likely to cry at a Christmas advert…",
+ "Most likely to be caught peeking at their presents early…",
+ "Most likely to fall over in the snow…",
+ "Most likely to eat the most Brussels sprouts…",
+ "Most likely to take 100 photos of the Christmas tree…",
+ "Most likely to fall asleep after Christmas dinner…",
+ "Most likely to be the last one to take the decorations down…",
+ "Most likely to win at Christmas bingo…",
+ "Most likely to steal the best gift in White Elephant…",
+ "Most likely to get lost on the way to Christmas dinner…",
+ "Most likely to start a snowball fight…",
+ "Most likely to leave the Christmas shopping until Christmas Eve…",
+ "Most likely to eat Santa's cookies themselves…",
+ "Most likely to be Santa's favourite elf…",
+ "Most likely to ask for the same thing every single year…",
+ "Most likely to make the best hot chocolate…",
+ "Most likely to win the family board game…",
+ "Most likely to laugh at their own cracker joke…",
+ "Most likely to be the Grinch of the family…"
+];
+
+var SCRAMBLE = [
+ {w:"SANTA",h:"He comes down the chimney"},{w:"REINDEER",h:"They pull the sleigh"},
+ {w:"SNOWMAN",h:"Frosty is one"},{w:"MISTLETOE",h:"Kiss under it"},
+ {w:"STOCKING",h:"Hung by the fireplace"},{w:"GINGERBREAD",h:"House made of biscuits"},
+ {w:"CHRISTMAS",h:"The big day is the 25th"},{w:"CRACKER",h:"Pull it at dinner"},
+ {w:"TURKEY",h:"Christmas dinner centrepiece"},{w:"PUDDING",h:"Set it alight with brandy"},
+ {w:"CAROLS",h:"Songs sung door to door"},{w:"SLEIGH",h:"Santa's ride"},
+ {w:"ELF",h:"Santa's helper"},{w:"WREATH",h:"Hangs on the front door"},
+ {w:"HOLLY",h:"Red berries, spiky leaves"},{w:"TINSEL",h:"Shiny tree decoration"},
+ {w:"BAUBLE",h:"Round tree decoration"},{w:"RUDOLPH",h:"The red-nosed one"},
+ {w:"SCROOGE",h:"Bah, humbug!"},{w:"SNOWFLAKE",h:"No two are alike"},
+ {w:"CHIMNEY",h:"Santa's way in"},{w:"NORTHPOLE",h:"Santa's home"},
+ {w:"EGGNOG",h:"Milky Christmas drink"},{w:"NATIVITY",h:"The Christmas story scene"},
+ {w:"ADVENT",h:"The countdown to Christmas"},{w:"JINGLE",h:"___ Bells"},
+ {w:"FROSTY",h:"The snowman"},{w:"CANDYCANE",h:"Striped sweet"},
+ {w:"MERRY",h:"___ Christmas!"},{w:"DECEMBER",h:"Christmas month"},
+ {w:"PRESENTS",h:"Under the tree"},{w:"FIREPLACE",h:"Where stockings hang"},
+ {w:"ANGEL",h:"Tops the tree"},{w:"STAR",h:"Also tops the tree"},
+ {w:"SNOWBALL",h:"Throw it in a fight"},{w:"SKATING",h:"On ice"},
+ {w:"CINNAMON",h:"A Christmas spice"},{w:"ORANGE",h:"In the toe of a stocking"},
+ {w:"BELLS",h:"They jingle"},{w:"WORKSHOP",h:"Where elves make toys"}
+];
+
+/* ================= HELPERS ================= */
+function $(s){ return document.querySelector(s); }
+function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function uid(){ return "id" + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function toast(msg){ var t=$("#toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; },2600); }
+
+/* ================= STATE ================= */
+function sampleState(){
+  return {
+    host:"The Christmas Party", partyDate:"24 December 2026", snow:true,
+    teams:[
+      {id:"t1",name:"Team Holly",players:["Mum","Dad","Ayesha"],score:120},
+      {id:"t2",name:"Team Jingle",players:["Grandma","Bilal","Uncle Omar"],score:90}
+    ],
+    feud:{round:0,revealed:[],strikes:0,roundPts:0,banked:0},
+    trivia:{cat:"All",asked:0,correct:0,pts:0,current:null,used:[]},
+    jeop:{used:{},last:null},
+    bingo:{cards:[],drawn:[],numCards:2},
+    song:{played:0,correct:0,current:null,opts:[]},
+    char:{drawn:0,guessed:0,current:null,left:60,timer:null},
+    hunt:{found:{},started:false,left:600,total:600,timer:null},
+    emoji:{shown:0,solved:0,current:null},
+    elephant:{players:[{name:"Grandma",gift:"Cosy blanket",steals:0,holder:"Grandma"},{name:"Mum",gift:"Scented candle set",steals:0,holder:"Mum"},{name:"Bilal",gift:"Board game",steals:0,holder:"Bilal"},{name:"Ayesha",gift:"Chocolate hamper",steals:0,holder:"Ayesha"}],order:[],log:[]},
+    rather:{mode:"rather",shown:0,used:[]},
+    scramble:{solved:0,attempted:0,current:null,left:30,timer:null},
+    buzzer:{winner:null}
+  };
+}
+var state;
+
+/* ---------- FREE DEMO locks (demo build only) ---------- */
+var DEMO_LOCKED = ["jeopardy","bingo","song","charades","hunt","emoji","elephant","rather","scramble"];
+function showDemoLock(){ var m=document.getElementById("demoLockModal"); if(m) m.style.display="flex"; }
+function demoMarkLocks(){
+  $all(".nav-item").forEach(function(b){
+    if(DEMO_LOCKED.indexOf(b.dataset.tab)>-1 && !b.querySelector(".lock-badge")){
+      var s=document.createElement("span"); s.className="lock-badge"; s.textContent="🔒";
+      b.appendChild(s);
+    }
+  });
+  $all("#gameTiles .game-tile").forEach(function(t){
+    if(DEMO_LOCKED.indexOf(t.dataset.goto)>-1 && !t.querySelector(".lock-badge")){
+      var s=document.createElement("span"); s.className="lock-badge"; s.textContent="🔒 Locked in demo";
+      t.querySelector(".tag").appendChild(s);
+    }
+  });
+}
+
+function load(){
+  try{ var raw=localStorage.getItem(KEY); if(raw){ state=JSON.parse(raw); if(!state.teams) state=sampleState(); return; } }catch(e){}
+  state=sampleState();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ================= AUDIO (WebAudio, no files) ================= */
+var AC=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==="suspended") AC.resume(); return AC; }
+function tone(freq,dur,type,vol,when){
+  var c=ac(); if(!c) return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type=type||"sine"; o.frequency.value=freq;
+  var t=c.currentTime+(when||0);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function midiFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function playMelody(notes,tempo){
+  var c=ac(); if(!c) return;
+  var beat=tempo||0.42, t=0;
+  notes.forEach(function(n){ tone(midiFreq(n[0]), n[1]*beat*0.92, "triangle", 0.22, t); t+=n[1]*beat; });
+}
+function buzzSound(){ tone(180,0.5,"sawtooth",0.22); tone(120,0.5,"square",0.12); }
+function dingSound(){ tone(880,0.25,"sine",0.2); setTimeout(function(){ tone(1318,0.4,"sine",0.2); },140); }
+function wrongSound(){ tone(220,0.25,"sawtooth",0.12); setTimeout(function(){ tone(160,0.35,"sawtooth",0.12); },160); }
+
+/* ================= NAV ================= */
+var TABS=["home","feud","trivia","jeopardy","bingo","song","charades","hunt","emoji","elephant","rather","scramble","scoreboard","settings"];
+function showTab(tab){
+  if(DEMO_LOCKED.indexOf(tab)>-1){ showDemoLock(); return; }
+  $all(".nav-item").forEach(function(b){ b.classList.toggle("active", b.dataset.tab===tab); });
+  $all(".panel").forEach(function(p){ p.classList.toggle("active", p.id==="panel-"+tab); });
+  document.body.classList.remove("menu-open");
+  window.scrollTo({top:0});
+  if(tab==="scoreboard") renderScoreboard();
+  if(tab==="home") renderHome();
+  if(tab==="settings") fillSettings();
+}
+$all(".nav-item").forEach(function(b){ b.addEventListener("click",function(){ showTab(b.dataset.tab); }); });
+$("#menuBtn").addEventListener("click",function(){ document.body.classList.toggle("menu-open"); });
+$("#heroPlayBtn").addEventListener("click",function(){ showTab("feud"); });
+$("#tvBtn").addEventListener("click",function(){ setTV(true); });
+$("#tvBtnTop").addEventListener("click",function(){ setTV(true); });
+$("#tvExitBtn").addEventListener("click",function(){ setTV(false); });
+function setTV(on){
+  document.body.classList.toggle("tv",on);
+  $("#tvExitBtn").style.display=on?"block":"none";
+  toast(on?"TV Mode on — big display for the room":"TV Mode off");
+}
+$("#snowBtn").addEventListener("click",toggleSnow);
+$("#snowBtn2").addEventListener("click",toggleSnow);
+function toggleSnow(){ state.snow=!state.snow; save(); applySnow(); }
+function applySnow(){
+  $("#snowBtn").textContent = state.snow ? "❄ Snow: On" : "❄ Snow: Off";
+  var layer=$("#snowLayer"); layer.innerHTML="";
+  if(!state.snow) return;
+  for(var i=0;i<24;i++){
+    var s=document.createElement("i");
+    s.textContent="❄";
+    s.style.left=(Math.random()*100)+"%";
+    s.style.fontSize=(10+Math.random()*14)+"px";
+    s.style.animationDuration=(6+Math.random()*8)+"s";
+    s.style.animationDelay=(-Math.random()*10)+"s";
+    layer.appendChild(s);
+  }
+}
+
+/* ================= TEAMS ================= */
+function teamOptions(selId){
+  var sel=$(selId); if(!sel) return;
+  var cur=sel.value;
+  sel.innerHTML=state.teams.map(function(t){ return '<option value="'+t.id+'">'+esc(t.name)+'</option>'; }).join("");
+  if(state.teams.some(function(t){return t.id===cur;})) sel.value=cur;
+}
+function refreshTeamSelects(){ ["#feudTeam","#triviaTeam","#jeopTeam","#songTeam","#charTeam","#huntTeam","#emojiTeam","#scrTeam"].forEach(teamOptions); }
+function addScore(teamId,pts){
+  var t=state.teams.find(function(x){return x.id===teamId;});
+  if(t){ t.score=Math.max(0,t.score+pts); save(); renderSideScore(); }
+}
+function renderSideScore(){
+  $("#sideScoreRows").innerHTML=state.teams.map(function(t){
+    return '<div class="row"><span>'+esc(t.name)+'</span><b>'+t.score+' pts</b></div>';
+  }).join("") || '<div class="row"><span>No teams yet</span></div>';
+}
+function renderHome(){
+  var totalGames=12;
+  $("#homeStats").innerHTML=
+    '<div class="card" style="margin:0;text-align:center"><div style="font-size:34px">🎮</div><h3>'+totalGames+' games</h3><p class="sub">in one offline file</p></div>'+
+    '<div class="card" style="margin:0;text-align:center"><div style="font-size:34px">👥</div><h3>'+state.teams.length+' teams</h3><p class="sub">'+state.teams.reduce(function(n,t){return n+t.players.length;},0)+' players</p></div>'+
+    '<div class="card" style="margin:0;text-align:center"><div style="font-size:34px">🏆</div><h3>'+state.teams.reduce(function(n,t){return n+t.score;},0)+' points</h3><p class="sub">scored so far tonight</p></div>';
+  $("#teamList").innerHTML=state.teams.map(function(t){
+    return '<div class="score-chip"><div><div class="nm">'+esc(t.name)+'</div><div style="font-size:13px;opacity:.85">'+esc(t.players.join(", ")||"No players yet")+'</div></div><div class="pts">'+t.score+' <small>pts</small></div></div>';
+  }).join("") || '<p style="color:var(--muted)">No teams yet — add one below.</p>';
+  var tiles=[
+    ["feud","🎤","Friendly Feud","Guess the top survey answers","10 rounds"],
+    ["trivia","🧠","Christmas Trivia","108 questions, 6 categories","Timer 20s"],
+    ["jeopardy","💰","Christmas Jeopardy","5 categories, 25 squares","100–500 pts"],
+    ["bingo","🎱","Christmas Bingo","Auto cards + caller","Up to 4 cards"],
+    ["song","🎵","Name That Song","Public-domain carols, live audio","8 melodies"],
+    ["charades","🎭","Charades & Pictionary","60 word cards","60s timer"],
+    ["hunt","🔍","Scavenger Hunt","24 items around the house","Timed race"],
+    ["emoji","😀","Emoji Pictionary","30 emoji puzzles","10 pts each"],
+    ["elephant","🐘","White Elephant","Steal & swap tracker","Max 3 steals"],
+    ["rather","🤔","Would You Rather","40 + 30 prompts","Pure debate"],
+    ["scramble","🔤","Word Scramble","40 Christmas words","30s timer"],
+    ["scoreboard","🏆","Scoreboard & Buzzer","Live standings + buzzer","Up to 100+ players"]
+  ];
+  $("#gameTiles").innerHTML=tiles.map(function(g){
+    return '<button class="game-tile" data-goto="'+g[0]+'" type="button"><div class="emoji">'+g[1]+'</div><h3>'+g[2]+'</h3><p>'+g[3]+'</p><span class="tag">'+g[4]+'</span></button>';
+  }).join("");
+  $all("[data-goto]").forEach(function(b){ b.addEventListener("click",function(){ showTab(b.dataset.goto); }); });
+  renderSideScore();
+  demoMarkLocks();
+}
+$("#addTeamBtn").addEventListener("click",function(){
+  var nm=$("#newTeamName").value.trim(); if(!nm){ toast("Type a team name first"); return; }
+  var players=$("#newTeamPlayers").value.split(",").map(function(s){return s.trim();}).filter(Boolean);
+  state.teams.push({id:uid(),name:nm,players:players,score:0});
+  $("#newTeamName").value=""; $("#newTeamPlayers").value="";
+  save(); refreshTeamSelects(); renderHome(); renderScoreboard(); toast(nm+" added 🎉");
+});
+function resetScores(){ state.teams.forEach(function(t){ t.score=0; }); save(); renderSideScore(); renderHome(); renderScoreboard(); toast("Scores reset to 0"); }
+$("#resetScoresBtn").addEventListener("click",resetScores);
+$("#sbResetBtn").addEventListener("click",resetScores);
+$("#resetScoresBtn2").addEventListener("click",resetScores);
+function startFresh(){
+  if(!confirm("Start fresh? This clears ALL teams, scores and game progress, and loads the sample party again.")) return;
+  localStorage.removeItem(KEY); state=sampleState(); save();
+  refreshTeamSelects(); renderAll(); toast("Fresh start — sample party loaded");
+}
+$("#startFreshBtn").addEventListener("click",startFresh);
+$("#startFreshBtn2").addEventListener("click",startFresh);
+$("#printBtn").addEventListener("click",function(){
+  $("#printMeta").textContent=(state.host||"Christmas Party")+" · "+(state.partyDate||"")+" · "+state.teams.length+" teams";
+  var games=["Friendly Feud","Trivia","Jeopardy","Bingo","Name That Song","Charades","Scavenger Hunt","Emoji Pictionary","White Elephant","Would You Rather","Word Scramble","Bonus"];
+  var h='<tr><th>Team</th>'+games.map(function(g){return '<th>'+g+'</th>';}).join("")+'<th>Total</th></tr>';
+  h+=state.teams.map(function(t){
+    return '<tr><td><b>'+esc(t.name)+'</b><br><span style="font-size:12px;color:#6B7280">'+esc(t.players.join(", "))+'</span></td>'+games.map(function(){return '<td style="min-width:52px">&nbsp;</td>';}).join("")+'<td class="num">___</td></tr>';
+  }).join("");
+  $("#printTable").innerHTML=h;
+  window.print();
+});
+
+/* ================= FEUD ================= */
+function renderFeud(){
+  var sel=$("#feudRound");
+  sel.innerHTML=FEUD.map(function(r,i){ return '<option value="'+i+'">Round '+(i+1)+': '+esc(r.q)+'</option>'; }).join("");
+  sel.value=state.feud.round;
+  var r=FEUD[state.feud.round];
+  $("#feudQ").textContent="❓ "+r.q;
+  $("#feudAnswers").innerHTML=r.answers.map(function(a,i){
+    var rev=state.feud.revealed.indexOf(i)>-1;
+    return '<button class="feud-answer'+(rev?" revealed":"")+'" data-fi="'+i+'" type="button"><span>'+(rev?esc(a[0]):"— — — — — —")+'</span><span class="pts">'+(rev?a[1]+" pts":"?")+'</span></button>';
+  }).join("");
+  $all("#feudAnswers .feud-answer").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=+b.dataset.fi;
+      if(state.feud.revealed.indexOf(i)===-1){
+        state.feud.revealed.push(i);
+        state.feud.roundPts+=FEUD[state.feud.round].answers[i][1];
+        dingSound(); save(); renderFeud();
+      }
+    });
+  });
+  $("#feudStrikes").textContent=state.feud.strikes;
+  $("#feudRoundPts").textContent=state.feud.roundPts;
+  $("#feudBanked").textContent=state.feud.banked;
+}
+$("#feudRound").addEventListener("change",function(){
+  state.feud={round:+$("#feudRound").value,revealed:[],strikes:0,roundPts:0,banked:0};
+  save(); renderFeud();
+});
+$("#feudNewBtn").addEventListener("click",function(){
+  var n=Math.floor(Math.random()*FEUD.length);
+  state.feud={round:n,revealed:[],strikes:0,roundPts:0,banked:0};
+  save(); renderFeud(); toast("New feud round 🎤");
+});
+$("#feudRevealAll").addEventListener("click",function(){
+  var r=FEUD[state.feud.round];
+  state.feud.revealed=r.answers.map(function(_,i){return i;});
+  state.feud.roundPts=r.answers.reduce(function(n,a){return n+a[1];},0);
+  save(); renderFeud();
+});
+$("#feudStrikeBtn").addEventListener("click",function(){
+  state.feud.strikes=Math.min(3,state.feud.strikes+1);
+  wrongSound(); save(); renderFeud();
+  if(state.feud.strikes===3) toast("3 strikes! The other team can steal.");
+});
+$("#feudBankBtn").addEventListener("click",function(){
+  if(state.feud.roundPts<=0){ toast("No points to bank yet — reveal an answer first"); return; }
+  addScore($("#feudTeam").value,state.feud.roundPts);
+  state.feud.banked+=state.feud.roundPts; state.feud.roundPts=0;
+  save(); renderFeud(); toast("Points banked! 💰");
+});
+
+/* ================= TRIVIA ================= */
+var triviaTimer=null;
+function triviaPool(){
+  var cat=state.trivia.cat;
+  var pool=TRIVIA.filter(function(q){ return cat==="All"||q.cat===cat; });
+  return pool.filter(function(q){ return state.trivia.used.indexOf(TRIVIA.indexOf(q))===-1; });
+}
+function renderTriviaCats(){
+  var cats=["All"].concat(Array.from(new Set(TRIVIA.map(function(q){return q.cat;}))));
+  $("#triviaCat").innerHTML=cats.map(function(c){ return '<option'+(state.trivia.cat===c?" selected":"")+'>'+esc(c)+'</option>'; }).join("");
+  $("#triviaSub").textContent="108 original questions across 6 categories. 20 seconds per question — 10 points for a correct answer, added straight to your team.";
+}
+function nextTrivia(){
+  clearInterval(triviaTimer);
+  var pool=triviaPool();
+  if(!pool.length){ state.trivia.used=[]; pool=triviaPool(); toast("All questions in this category asked — starting over!"); }
+  var q=pool[Math.floor(Math.random()*pool.length)];
+  state.trivia.current=q; state.trivia.used.push(TRIVIA.indexOf(q));
+  $("#triviaQ").textContent="❓ "+q.q;
+  $("#triviaCount").textContent=q.cat+" · Question "+(state.trivia.asked+1);
+  $("#triviaFeedback").textContent="";
+  var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.a};}));
+  $("#triviaOpts").innerHTML=opts.map(function(o,i){
+    return '<button class="trivia-opt" data-ok="'+(o.ok?1:0)+'" type="button">'+esc(o.t)+'</button>';
+  }).join("");
+  $all("#triviaOpts .trivia-opt").forEach(function(b){
+    b.addEventListener("click",function(){ answerTrivia(b); });
+  });
+  var left=20;
+  $("#triviaTimer").textContent=left; $("#triviaBar").style.width="100%";
+  triviaTimer=setInterval(function(){
+    left--;
+    $("#triviaTimer").textContent=Math.max(0,left);
+    $("#triviaBar").style.width=Math.max(0,left/20*100)+"%";
+    if(left<=0){
+      clearInterval(triviaTimer);
+      $("#triviaFeedback").innerHTML="⏰ Time's up! The answer was: <b>"+esc(q.opts[q.a])+"</b>";
+      wrongSound();
+      $all("#triviaOpts .trivia-opt").forEach(function(x){ x.disabled=true; if(x.dataset.ok==="1") x.classList.add("correct"); });
+      state.trivia.asked++; save(); updateTriviaStats();
+    }
+  },1000);
+  save(); updateTriviaStats();
+}
+function answerTrivia(btn){
+  clearInterval(triviaTimer);
+  var ok=btn.dataset.ok==="1";
+  $all("#triviaOpts .trivia-opt").forEach(function(x){
+    x.disabled=true;
+    if(x.dataset.ok==="1") x.classList.add("correct");
+    else if(x===btn) x.classList.add("wrong");
+  });
+  state.trivia.asked++;
+  if(ok){
+    state.trivia.correct++; state.trivia.pts+=10;
+    addScore($("#triviaTeam").value,10);
+    $("#triviaFeedback").innerHTML="✅ Correct! +10 points to "+esc(teamName($("#triviaTeam").value))+" 🎉";
+    dingSound();
+  }else{
+    $("#triviaFeedback").innerHTML="❌ Not quite — the answer was: <b>"+esc(state.trivia.current.opts[state.trivia.current.a])+"</b>";
+    wrongSound();
+  }
+  save(); updateTriviaStats();
+  setTimeout(nextTrivia,2200);
+}
+function updateTriviaStats(){
+  $("#triviaCorrect").textContent=state.trivia.correct;
+  $("#triviaAsked").textContent=state.trivia.asked;
+  $("#triviaPts").textContent=state.trivia.pts;
+}
+function teamName(id){ var t=state.teams.find(function(x){return x.id===id;}); return t?t.name:"Team"; }
+$("#triviaCat").addEventListener("change",function(){ state.trivia.cat=$("#triviaCat").value; state.trivia.used=[]; save(); nextTrivia(); });
+$("#triviaNewBtn").addEventListener("click",nextTrivia);
+
+/* ================= JEOPARDY ================= */
+function renderJeopardy(){
+  var board=$("#jeopBoard");
+  var html=JEOPARDY.map(function(c){ return '<div class="jeop-cat">'+esc(c.cat)+'</div>'; }).join("");
+  for(var v=0;v<5;v++){
+    for(var c=0;c<5;c++){
+      var key=c+"-"+v;
+      var used=!!state.jeop.used[key];
+      html+='<button class="jeop-cell" data-c="'+c+'" data-v="'+v+'" type="button"'+(used?" disabled":"")+'>'+(used?"—":JEOP_VALUES[v])+'</button>';
+    }
+  }
+  board.innerHTML=html;
+  $all("#jeopBoard .jeop-cell").forEach(function(b){
+    b.addEventListener("click",function(){ openJeopCell(+b.dataset.c,+b.dataset.v); });
+  });
+  if(state.jeop.last){ renderJeopPlay(state.jeop.last.c,state.jeop.last.v); }
+  else { $("#jeopPlay").innerHTML='<p style="color:var(--muted)">Pick a square to see its question.</p>'; }
+}
+function openJeopCell(c,v){
+  state.jeop.used[c+"-"+v]=true;
+  state.jeop.last={c:c,v:v};
+  save(); renderJeopardy();
+}
+function renderJeopPlay(c,v){
+  var q=JEOPARDY[c].qs[v], val=JEOP_VALUES[v];
+  $("#jeopPlay").innerHTML=
+    '<div class="card" style="margin:0;border-color:var(--gold2)"><h3>'+esc(JEOPARDY[c].cat)+' — '+val+' points</h3>'+
+    '<div class="big-q">'+esc(q.q)+'</div>'+
+    '<div class="btn-row"><button class="btn gold" id="jeopShowBtn" type="button">👀 Show answer</button>'+
+    '<button class="btn green" id="jeopRightBtn" type="button">✅ Correct +'+val+'</button>'+
+    '<button class="btn ghost" id="jeopWrongBtn" type="button">❌ Wrong −'+val+'</button></div>'+
+    '<p style="margin-top:10px;font-size:16px" id="jeopAns"></p></div>';
+  $("#jeopShowBtn").addEventListener("click",function(){ $("#jeopAns").innerHTML="Answer: <b>"+esc(q.a)+"</b>"; });
+  $("#jeopRightBtn").addEventListener("click",function(){
+    addScore($("#jeopTeam").value,val); dingSound();
+    $("#jeopAns").innerHTML="✅ +"+val+" points to "+esc(teamName($("#jeopTeam").value))+"! Answer: <b>"+esc(q.a)+"</b>";
+    toast("+"+val+" points! 💰");
+  });
+  $("#jeopWrongBtn").addEventListener("click",function(){
+    addScore($("#jeopTeam").value,-val); wrongSound();
+    $("#jeopAns").innerHTML="❌ −"+val+" points. Answer: <b>"+esc(q.a)+"</b> — the other team can steal!";
+  });
+}
+$("#jeopResetBtn").addEventListener("click",function(){
+  state.jeop={used:{},last:null}; save(); renderJeopardy(); toast("Fresh Jeopardy board 💰");
+});
+
+/* ================= BINGO ================= */
+function makeBingoCard(){
+  var words=shuffle(BINGO_WORDS).slice(0,24);
+  words.splice(12,0,"🎄 FREE");
+  var cells=[];
+  for(var i=0;i<25;i++) cells.push({w:words[i],marked:i===12});
+  return cells;
+}
+function renderBingo(){
+  $("#bingoCards").value=String(state.bingo.numCards);
+  while(state.bingo.cards.length<state.bingo.numCards) state.bingo.cards.push(makeBingoCard());
+  state.bingo.cards=state.bingo.cards.slice(0,state.bingo.numCards);
+  $("#bingoLast").textContent=state.bingo.drawn.length?state.bingo.drawn[state.bingo.drawn.length-1]:"—";
+  $("#bingoDrawnCount").textContent=state.bingo.drawn.length?("· "+state.bingo.drawn.length+" of "+BINGO_WORDS.length+" drawn"):"";
+  $("#bingoDrawn").innerHTML=state.bingo.drawn.map(function(w){ return '<span class="caller-ball">'+esc(w)+'</span>'; }).join("");
+  $("#bingoCardsWrap").innerHTML=state.bingo.cards.map(function(card,ci){
+    return '<div class="card" style="margin:0"><h3 style="text-align:center">🎱 Card '+(ci+1)+'</h3><div class="bingo-grid">'+
+      card.map(function(cell,i){
+        var drawn=state.bingo.drawn.indexOf(cell.w)>-1 || cell.w==="🎄 FREE";
+        return '<button class="bingo-cell'+(cell.marked||drawn?" marked":"")+(cell.w==="🎄 FREE"?" free":"")+'" data-card="'+ci+'" data-i="'+i+'" type="button">'+esc(cell.w)+'</button>';
+      }).join("")+'</div></div>';
+  }).join("");
+  $all("#bingoCardsWrap .bingo-cell").forEach(function(b){
+    b.addEventListener("click",function(){
+      var card=state.bingo.cards[+b.dataset.card], cell=card[+b.dataset.i];
+      cell.marked=!cell.marked; save(); renderBingo(); checkBingoWin();
+    });
+  });
+  checkBingoWin();
+}
+function checkBingoWin(){
+  var win=false;
+  state.bingo.cards.forEach(function(card,ci){
+    var lines=[];
+    for(var r=0;r<5;r++) lines.push([0,1,2,3,4].map(function(c){return r*5+c;}));
+    for(var c=0;c<5;c++) lines.push([0,1,2,3,4].map(function(r){return r*5+c;}));
+    lines.push([0,6,12,18,24]); lines.push([4,8,12,16,20]);
+    lines.forEach(function(line){
+      if(line.every(function(i){ return card[i].marked || state.bingo.drawn.indexOf(card[i].w)>-1; })) win=ci+1;
+    });
+  });
+  $("#bingoWin").innerHTML=win?('🎉 <b>BINGO! Card '+win+' has five in a row!</b> Shout it out and claim the prize!'):"";
+  return win;
+}
+$("#bingoCards").addEventListener("change",function(){
+  state.bingo.numCards=+$("#bingoCards").value; state.bingo.cards=[];
+  save(); renderBingo();
+});
+$("#bingoNewBtn").addEventListener("click",function(){
+  state.bingo.cards=[]; save(); renderBingo(); toast("Fresh bingo cards 🎱");
+});
+$("#bingoResetBtn").addEventListener("click",function(){
+  state.bingo.drawn=[]; state.bingo.cards.forEach(function(card){ card.forEach(function(cell,i){ cell.marked=(i===12); }); });
+  save(); renderBingo();
+});
+$("#bingoDrawBtn").addEventListener("click",function(){
+  var left=BINGO_WORDS.filter(function(w){ return state.bingo.drawn.indexOf(w)===-1; });
+  if(!left.length){ toast("All words drawn! Reset the caller to play again."); return; }
+  var w=left[Math.floor(Math.random()*left.length)];
+  state.bingo.drawn.push(w); dingSound(); save(); renderBingo();
+});
+
+/* ================= NAME THAT SONG ================= */
+function nextSong(){
+  var s=SONGS[Math.floor(Math.random()*SONGS.length)];
+  var wrong=shuffle(SONG_WRONG_TITLES).slice(0,3);
+  state.song.current=s;
+  state.song.opts=shuffle([s.title].concat(wrong));
+  $("#songHint").textContent="Tap play — listen carefully, then pick the title below. ("+s.year+")";
+  $("#songFeedback").textContent="";
+  $("#songOpts").innerHTML=state.song.opts.map(function(t){
+    return '<button class="trivia-opt" data-t="'+esc(t)+'" type="button">'+esc(t)+'</button>';
+  }).join("");
+  $all("#songOpts .trivia-opt").forEach(function(b){
+    b.addEventListener("click",function(){ answerSong(b); });
+  });
+  save();
+}
+function answerSong(btn){
+  var ok=btn.dataset.t===state.song.current.title;
+  state.song.played++;
+  $all("#songOpts .trivia-opt").forEach(function(x){
+    x.disabled=true;
+    if(x.dataset.t===state.song.current.title) x.classList.add("correct");
+    else if(x===btn) x.classList.add("wrong");
+  });
+  if(ok){
+    state.song.correct++;
+    addScore($("#songTeam").value,10);
+    $("#songFeedback").innerHTML="✅ Yes! It was <b>"+esc(state.song.current.title)+"</b> — +10 points to "+esc(teamName($("#songTeam").value))+" 🎵";
+    dingSound();
+  }else{
+    $("#songFeedback").innerHTML="❌ Not quite — it was <b>"+esc(state.song.current.title)+"</b> ("+esc(state.song.current.year)+").";
+    wrongSound();
+  }
+  $("#songCorrect").textContent=state.song.correct;
+  $("#songPlayed").textContent=state.song.played;
+  save();
+  setTimeout(nextSong,2600);
+}
+$("#songPlayBtn").addEventListener("click",function(){
+  if(!state.song.current) nextSong();
+  playMelody(state.song.current.notes,0.42);
+  $("#songHint").textContent="🎵 Playing… listen! ("+state.song.current.year+")";
+});
+$("#songNewBtn").addEventListener("click",nextSong);
+
+/* ================= CHARADES ================= */
+var charTimer=null;
+function drawChar(){
+  clearInterval(charTimer);
+  var c=CHARADES[Math.floor(Math.random()*CHARADES.length)];
+  state.char.current=c; state.char.drawn++;
+  $("#charCat").textContent=c.c+" · "+c.d;
+  $("#charWord").textContent=c.w;
+  $("#charTimer").textContent="60";
+  var left=60;
+  charTimer=setInterval(function(){
+    left--; $("#charTimer").textContent=Math.max(0,left);
+    if(left<=10 && left>0) tone(660,0.12,"sine",0.1);
+    if(left<=0){ clearInterval(charTimer); $("#charTimer").textContent="⏰ Time!"; wrongSound(); }
+  },1000);
+  save(); $("#charDrawn").textContent=state.char.drawn;
+}
+$("#charDrawBtn").addEventListener("click",drawChar);
+$("#charCorrectBtn").addEventListener("click",function(){
+  if(!state.char.current){ toast("Draw a card first!"); return; }
+  clearInterval(charTimer);
+  state.char.guessed++;
+  addScore($("#charTeam").value,10);
+  dingSound(); save();
+  $("#charGuessed").textContent=state.char.guessed;
+  toast("✅ +10 points to "+teamName($("#charTeam").value)+"!");
+  drawChar();
+});
+$("#charPassBtn").addEventListener("click",function(){ drawChar(); });
+
+/* ================= SCAVENGER HUNT ================= */
+var huntTimer=null;
+function renderHunt(){
+  var found=Object.keys(state.hunt.found).filter(function(k){return state.hunt.found[k];}).length;
+  $("#huntFound").textContent=found+" / "+HUNT_ITEMS.length+" found";
+  $("#huntBar").style.width=(found/HUNT_ITEMS.length*100)+"%";
+  var mm=Math.floor(state.hunt.left/60), ss=state.hunt.left%60;
+  $("#huntTimer").textContent=mm+":"+(ss<10?"0":"")+ss;
+  $("#huntList").innerHTML=HUNT_ITEMS.map(function(it,i){
+    var done=!!state.hunt.found[i];
+    return '<label class="check-item'+(done?" done":"")+'"><input type="checkbox" data-hi="'+i+'"'+(done?" checked":"")+'><span><b>'+esc(it.t)+'</b> — <span style="color:var(--muted)">'+esc(it.h)+'</span></span></label>';
+  }).join("");
+  $all("#huntList input").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      state.hunt.found[+cb.dataset.hi]=cb.checked; save(); renderHunt();
+      if(cb.checked) dingSound();
+    });
+  });
+}
+$("#huntStartBtn").addEventListener("click",function(){
+  clearInterval(huntTimer);
+  state.hunt.total=+$("#huntMins").value*60; state.hunt.left=state.hunt.total; state.hunt.started=true;
+  save(); renderHunt();
+  huntTimer=setInterval(function(){
+    state.hunt.left=Math.max(0,state.hunt.left-1); renderHunt();
+    if(state.hunt.left<=0){ clearInterval(huntTimer); toast("⏰ Time's up! Count the ticks — most items wins!"); wrongSound(); save(); }
+  },1000);
+  toast("Hunt started — go go go! 🔍");
+});
+$("#huntResetBtn").addEventListener("click",function(){
+  clearInterval(huntTimer);
+  state.hunt.found={}; state.hunt.started=false; state.hunt.left=+$("#huntMins").value*60;
+  save(); renderHunt();
+});
+$("#huntWinBtn").addEventListener("click",function(){
+  addScore($("#huntTeam").value,50); dingSound();
+  toast("🏆 +50 points to "+teamName($("#huntTeam").value)+" for winning the hunt!");
+});
+
+/* ================= EMOJI ================= */
+function nextEmoji(){
+  var p=EMOJI[Math.floor(Math.random()*EMOJI.length)];
+  state.emoji.current=p; state.emoji.shown++;
+  $("#emojiPuzzle").textContent=p.e;
+  $("#emojiHint").textContent="Hint: "+p.h;
+  $("#emojiAnswer").textContent="";
+  $("#emojiSolved").textContent=state.emoji.solved;
+  $("#emojiShown").textContent=state.emoji.shown;
+  save();
+}
+$("#emojiNewBtn").addEventListener("click",nextEmoji);
+$("#emojiRevealBtn").addEventListener("click",function(){
+  if(!state.emoji.current) nextEmoji();
+  $("#emojiAnswer").textContent="🎉 "+state.emoji.current.a;
+});
+$("#emojiCorrectBtn").addEventListener("click",function(){
+  if(!state.emoji.current){ toast("Show a puzzle first!"); return; }
+  state.emoji.solved++;
+  addScore($("#emojiTeam").value,10);
+  dingSound(); save();
+  $("#emojiSolved").textContent=state.emoji.solved;
+  toast("✅ +10 points to "+teamName($("#emojiTeam").value)+"!");
+  nextEmoji();
+});
+$("#emojiSkipBtn").addEventListener("click",nextEmoji);
+
+/* ================= WHITE ELEPHANT ================= */
+function renderElephant(){
+  var pl=state.elephant.players;
+  $("#elOrder").innerHTML=state.elephant.order.length?
+    '<ol style="padding-left:20px;font-size:16px;line-height:1.9">'+state.elephant.order.map(function(n){ return '<li><b>'+esc(n)+'</b></li>'; }).join("")+'</ol>'
+    :'<p style="color:var(--muted)">No order drawn yet — add at least 3 players, then tap “Draw playing order”.</p>';
+  $("#elGifts").innerHTML=pl.length?pl.map(function(p,i){
+    var frozen=p.steals>=3;
+    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>'+esc(p.name)+'</b> brought a gift<br><span style="color:var(--muted);font-size:14px">Now held by: <b>'+esc(p.holder)+'</b> · Stolen '+p.steals+' time'+(p.steals===1?"":"s")+(frozen?" · 🔒 FROZEN":"")+'</span></div>'+
+    '<div class="btn-row" style="margin:0"><button class="btn small" data-steal="'+i+'" type="button"'+(frozen?" disabled":"")+'>🥷 Steal this gift</button></div></div></div>';
+  }).join(""):'<p style="color:var(--muted)">No gifts yet.</p>';
+  $all("[data-steal]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=pl[+b.dataset.steal];
+      var others=pl.filter(function(x){return x.name!==p.holder;});
+      if(!others.length){ toast("Only one player — add more players to steal!"); return; }
+      var thief=others[Math.floor(Math.random()*others.length)];
+      p.steals++; var prev=p.holder; p.holder=thief.name;
+      state.elephant.log.unshift("🥷 "+thief.name+" stole "+prev+"'s gift ("+p.name+"'s gift) — steal #"+p.steals+(p.steals>=3?" — FROZEN now!":""));
+      dingSound(); save(); renderElephant();
+    });
+  });
+  $("#elLog").innerHTML=state.elephant.log.length?
+    state.elephant.log.map(function(l){ return '<p style="padding:6px 0;border-bottom:1px solid var(--line);font-size:15px">'+esc(l)+'</p>'; }).join("")
+    :'<p style="color:var(--muted)">Nothing stolen yet. The drama starts soon…</p>';
+}
+$("#elAddBtn").addEventListener("click",function(){
+  var nm=$("#elPlayer").value.trim(), gf=$("#elGift").value.trim();
+  if(!nm||!gf){ toast("Add a player name AND their gift"); return; }
+  state.elephant.players.push({name:nm,gift:gf,steals:0,holder:nm});
+  $("#elPlayer").value=""; $("#elGift").value="";
+  save(); renderElephant(); toast(nm+" joined the exchange 🐘");
+});
+$("#elOrderBtn").addEventListener("click",function(){
+  if(state.elephant.players.length<3){ toast("Add at least 3 players first!"); return; }
+  state.elephant.order=shuffle(state.elephant.players.map(function(p){return p.name;}));
+  save(); renderElephant(); toast("Playing order drawn! 🎲");
+});
+$("#elResetBtn").addEventListener("click",function(){
+  if(!confirm("Clear the White Elephant game?")) return;
+  state.elephant={players:[],order:[],log:[]};
+  save(); renderElephant();
+});
+
+/* ================= WOULD YOU RATHER ================= */
+$all("#ratherTabs .tab-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    $all("#ratherTabs .tab-btn").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    state.rather.mode=b.dataset.rt; state.rather.used=[]; save();
+    $("#ratherCard").textContent="Tap “Next card” to start the fun!";
+  });
+});
+$("#ratherNextBtn").addEventListener("click",function(){
+  var list=state.rather.mode==="rather"?RATHER:LIKELY;
+  var avail=list.filter(function(_,i){ return state.rather.used.indexOf(i)===-1; });
+  if(!avail.length){ state.rather.used=[]; avail=list; toast("All cards shown — shuffling again!"); }
+  var idx=list.indexOf(avail[Math.floor(Math.random()*avail.length)]);
+  state.rather.used.push(idx); state.rather.shown++;
+  $("#ratherCard").textContent=list[idx];
+  $("#ratherShown").textContent=state.rather.shown;
+  save();
+});
+
+/* ================= WORD SCRAMBLE ================= */
+var scrTimer=null;
+function scrambleWord(w){
+  var letters=w.split("");
+  var s;
+  do{ s=shuffle(letters).join(""); }while(s===w && w.length>2);
+  return s.split("").join(" ");
+}
+function nextScramble(){
+  clearInterval(scrTimer);
+  var item=SCRAMBLE[Math.floor(Math.random()*SCRAMBLE.length)];
+  state.scramble.current=item;
+  $("#scrLetters").textContent=scrambleWord(item.w);
+  $("#scrHint").textContent="Hint: "+item.h+" · "+item.w.length+" letters";
+  $("#scrGuess").value=""; $("#scrFeedback").textContent="";
+  $("#scrCount").textContent="Word "+(state.scramble.attempted+1);
+  var left=30;
+  $("#scrTimer").textContent=left; $("#scrBar").style.width="100%";
+  scrTimer=setInterval(function(){
+    left--; $("#scrTimer").textContent=Math.max(0,left);
+    $("#scrBar").style.width=Math.max(0,left/30*100)+"%";
+    if(left<=0){
+      clearInterval(scrTimer);
+      $("#scrFeedback").innerHTML="⏰ Time's up! The word was: <b>"+esc(item.w)+"</b>";
+      state.scramble.attempted++; save(); updateScrStats();
+      setTimeout(nextScramble,2200);
+    }
+  },1000);
+  save(); updateScrStats();
+}
+function updateScrStats(){
+  $("#scrSolved").textContent=state.scramble.solved;
+  $("#scrAttempted").textContent=state.scramble.attempted;
+}
+function checkScramble(){
+  var g=$("#scrGuess").value.trim().toUpperCase().replace(/[^A-Z]/g,"");
+  if(!g) return;
+  clearInterval(scrTimer);
+  state.scramble.attempted++;
+  if(g===state.scramble.current.w){
+    state.scramble.solved++;
+    addScore($("#scrTeam").value,10);
+    $("#scrFeedback").innerHTML="✅ Correct! <b>"+esc(state.scramble.current.w)+"</b> — +10 points to "+esc(teamName($("#scrTeam").value))+" 🔤";
+    dingSound();
+  }else{
+    $("#scrFeedback").innerHTML="❌ Not quite — the word was: <b>"+esc(state.scramble.current.w)+"</b>";
+    wrongSound();
+  }
+  save(); updateScrStats();
+  setTimeout(nextScramble,2200);
+}
+$("#scrCheckBtn").addEventListener("click",checkScramble);
+$("#scrGuess").addEventListener("keydown",function(e){ if(e.key==="Enter") checkScramble(); });
+$("#scrNewBtn").addEventListener("click",nextScramble);
+
+/* ================= SCOREBOARD & BUZZER ================= */
+function renderScoreboard(){
+  var sorted=state.teams.slice().sort(function(a,b){return b.score-a.score;});
+  $("#scoreBoard").innerHTML=sorted.map(function(t,i){
+    var medal=i===0?"🥇 ":i===1?"🥈 ":i===2?"🥉 ":"";
+    return '<div class="score-chip'+(i===0?" gold":"")+'"><div><div class="nm">'+medal+esc(t.name)+'</div><div style="font-size:13px;opacity:.85">'+esc(t.players.join(", ")||"No players yet")+'</div></div>'+
+    '<div style="display:flex;align-items:center;gap:8px"><button class="btn small ghost" data-adj="'+t.id+'|-10" type="button" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.5)">−10</button>'+
+    '<span class="pts">'+t.score+' <small>pts</small></span>'+
+    '<button class="btn small ghost" data-adj="'+t.id+'|10" type="button" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.5)">+10</button></div></div>';
+  }).join("") || '<p style="color:var(--muted)">No teams yet — add teams on the Home tab.</p>';
+  $all("[data-adj]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.dataset.adj.split("|");
+      addScore(parts[0],+parts[1]); renderScoreboard();
+    });
+  });
+  var colors=[""," green"," gold"];
+  $("#buzzerWrap").innerHTML=state.teams.map(function(t,i){
+    return '<button class="buzzer-btn'+colors[i%3]+'" data-buzz="'+t.id+'" type="button"'+(state.buzzer.winner?" disabled":"")+'>🔔<br>'+esc(t.name)+'</button>';
+  }).join("") || '<p style="color:var(--muted)">No teams yet — add teams on the Home tab.</p>';
+  $all("[data-buzz]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.buzzer.winner) return;
+      state.buzzer.winner=b.dataset.buzz;
+      buzzSound(); save(); renderScoreboard();
+      $("#buzzerMsg").textContent="🔔 "+teamName(state.buzzer.winner)+" buzzed in FIRST!";
+      toast(teamName(state.buzzer.winner)+" buzzed in first! 🔔");
+    });
+  });
+  if(state.buzzer.winner){
+    $("#buzzerMsg").textContent="🔔 "+teamName(state.buzzer.winner)+" buzzed in FIRST!";
+    var wb=document.querySelector('[data-buzz="'+state.buzzer.winner+'"]');
+    if(wb) wb.classList.add("winner");
+  }else{
+    $("#buzzerMsg").textContent="Buzzers ready — fastest finger wins!";
+  }
+}
+$("#buzzerResetBtn").addEventListener("click",function(){
+  state.buzzer.winner=null; save(); renderScoreboard(); toast("Buzzers reset 🔔");
+});
+$("#sbWinnerBtn").addEventListener("click",function(){
+  if(!state.teams.length){ toast("Add a team first!"); return; }
+  var w=state.teams.slice().sort(function(a,b){return b.score-a.score;})[0];
+  $("#sbWinner").textContent="🎉🏆 The winners are… "+w.name+" with "+w.score+" points! Merry Christmas! 🎄";
+  dingSound(); dingSound();
+});
+
+/* ================= SETTINGS ================= */
+function fillSettings(){
+  $("#setHost").value=state.host||"";
+  $("#setDate").value=state.partyDate||"";
+}
+$("#setSaveBtn").addEventListener("click",function(){
+  state.host=$("#setHost").value.trim(); state.partyDate=$("#setDate").value.trim();
+  save(); toast("Settings saved 💾");
+});
+$("#backupBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="christmas-party-games-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("Backup downloaded ⬇");
+});
+$("#restoreFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var data=JSON.parse(r.result);
+      if(!data.teams) throw new Error("not a valid backup");
+      state=data; save(); refreshTeamSelects(); renderAll();
+      toast("Backup restored ✅");
+    }catch(err){ alert("That file is not a valid Christmas Party Games backup."); }
+  };
+  r.readAsText(f);
+  e.target.value="";
+});
+
+/* ================= RENDER ALL / INIT ================= */
+function renderAll(){
+  applySnow();
+  refreshTeamSelects();
+  renderSideScore();
+  renderHome();
+  renderFeud();
+  renderTriviaCats();
+  if(!state.trivia.current) nextTrivia(); else { $("#triviaQ").textContent="❓ "+state.trivia.current.q; updateTriviaStats(); }
+  renderJeopardy();
+  renderBingo();
+  if(!state.song.current) nextSong();
+  $("#songCorrect").textContent=state.song.correct; $("#songPlayed").textContent=state.song.played;
+  $("#charDrawn").textContent=state.char.drawn; $("#charGuessed").textContent=state.char.guessed;
+  renderHunt();
+  if(!state.emoji.current) nextEmoji(); else { $("#emojiPuzzle").textContent=state.emoji.current.e; $("#emojiHint").textContent="Hint: "+state.emoji.current.h; $("#emojiSolved").textContent=state.emoji.solved; $("#emojiShown").textContent=state.emoji.shown; }
+  renderElephant();
+  $("#ratherShown").textContent=state.rather.shown;
+  if(!state.scramble.current) nextScramble(); else { $("#scrLetters").textContent=scrambleWord(state.scramble.current.w); $("#scrHint").textContent="Hint: "+state.scramble.current.h+" · "+state.scramble.current.w.length+" letters"; updateScrStats(); }
+  renderScoreboard();
+  fillSettings();
+}
+load();
+renderAll();
+demoMarkLocks();
+  var dlc=document.getElementById("demoLockClose");
+  if(dlc) dlc.addEventListener("click",function(){document.getElementById("demoLockModal").style.display="none";});
+  var dlm=document.getElementById("demoLockModal");
+  if(dlm) dlm.addEventListener("click",function(ev){if(ev.target===dlm) dlm.style.display="none";});
+</script>
+</body>
+</html>
